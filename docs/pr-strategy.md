@@ -16,7 +16,7 @@ This strategy is for a repository maintained primarily by one developer. Its pur
 - PRs that change `site/` get a public preview at `/preview/pr-<number>/`, linked in a PR comment and removed when the PR closes or no longer changes `site/`.
 - Previews are public and remain in `gh-pages` history after removal. Do not put private drafts in them.
 - PRs from forks do not get previews.
-- GitHub does not update previews while a PR has a merge conflict. Closing the PR still removes its preview.
+- GitHub does not run `preview.yml` while a PR has a merge conflict. If one is closed, `preview-cleanup.yml` removes its preview on the next push to `main` or daily run.
 
 ## Default milestone workflow
 

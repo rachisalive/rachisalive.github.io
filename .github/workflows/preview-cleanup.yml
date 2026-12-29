@@ -1,0 +1,51 @@
+name: preview-cleanup
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: preview-cleanup
+
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+      - name: Remove previews of closed PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          shopt -s nullglob
+          removed=()
+          for dir in preview/pr-*/; do
+            pr=${dir#preview/pr-}
+            pr=${pr%/}
+            state=$(gh pr view "$pr" --json state --jq .state)
+            if [ "$state" = OPEN ]; then continue; fi
+            if [ -n "$(ls "$dir")" ]; then removed+=("$pr:$state"); fi
+            git rm -rq "$dir"
+          done
+          if git diff --cached --quiet; then echo 'Nothing to clean up'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'chore(site): remove previews of closed prs 🧹'
+          git pull -q --rebase
+          git push -q
+          for item in "${removed[@]}"; do
+            reason='PR closed without merging.'
+            if [ "${item#*:}" = MERGED ]; then reason='PR merged. 🎉'; fi
+            printf '%s\n' '**🧹 Preview removed**' '' "<sub>$reason</sub>" > "$RUNNER_TEMP/comment.md"
+            gh pr comment "${item%:*}" --body-file "$RUNNER_TEMP/comment.md" --edit-last --create-if-none
+          done

@@ -244,11 +244,13 @@ This file records concise, durable session summaries. It is not a transcript and
 - Added D0012.
 - Fixed a review finding: previews are now removed when a PR stops changing `site/`, including after a base-branch change.
 - Renamed the generated-output branch to `legacy-site` and `dev` to `main`, now the default and production source branch.
-- Moved preview cleanup to `pull_request_target` so it also runs for conflicted PRs, and replaced the tool comment with a project one.
+- Replaced the preview tool comment with a project one.
+- Added a preview cleanup sweep for PRs that were closed with conflicts.
 
 **Findings:**
 - GitHub Pages supports one custom domain per repository, so previews use a path instead of a subdomain.
 - `rachelodumu.com` still resolves to Squarespace.
+- GitHub blocks `pull_request_target` by default in public repositories, so the first conflicted-PR cleanup design failed at startup. The sweep avoids weakening that protection.
 
 **Open questions:**
 - When should the custom domain move from Squarespace to GitHub Pages?
