@@ -247,7 +247,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - Replaced the preview tool comment with a project one.
 - Added a preview cleanup sweep for PRs that were closed with conflicts.
 - Verified the production deploy, preview removal on close, and cleanup of a conflicted PR on the live site.
-- Set `rachelodumu.com` as the GitHub Pages custom domain and moved its DNS records from Squarespace to GitHub Pages.
+- Set `rachelodumu.com` as the GitHub Pages custom domain and pointed its DNS records at GitHub Pages, with HTTPS enforced.
 
 **Findings:**
 - GitHub Pages supports one custom domain per repository, so previews use a path instead of a subdomain.
@@ -256,7 +256,6 @@ This file records concise, durable session summaries. It is not a transcript and
 - GitHub blocks `pull_request_target` by default in public repositories, so the first conflicted-PR cleanup design failed at startup. The sweep avoids weakening that protection.
 
 **Open questions:**
-- HTTPS is pending: enable **Enforce HTTPS** once GitHub issues the certificate.
 - Should the legacy Angular app be removed from `main`? All open Dependabot PRs are for it. This is best done before Session 02.
 - When should the transitive `svgo` advisories in `site/` be reviewed?
 
