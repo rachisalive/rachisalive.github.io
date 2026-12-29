@@ -111,3 +111,19 @@ This file is not a session journal. Record only decisions expected to matter acr
 **Context:** The owner wants free live previews without a second repository. GitHub Pages allows one custom domain per repository, so a separate preview subdomain would need another repository or host.
 
 **Consequences:** Merging `site/` changes to `main` deploys production. The former `main` is archived as `legacy-site`, and the Angular deploy target was removed so it cannot push generated files to `main`. Site links must respect Astro's base path. Previews are public and share an origin with production. Cloudflare remains an option if subdomain previews become worthwhile.
+
+## 2026-12-28 — D0013: Build a personal museum with plain navigation
+
+**Decision:** Organize the site as a personal museum whose first exhibition is about the screens the owner grew up with. "Every Screen I've Loved" is its working title. Serve recruiters first and curious visitors second. Use plain menu labels: Work, Exhibition, Takes, Making of, and About. Add each label only when its section has content.
+
+**Context:** A design critique found that the museum idea risked being an empty institution with confusing navigation. A specific first exhibition gives it real content, and plain labels let recruiters reach the work quickly. The owner is new to Blender and Three.js, so "Making of" shows that learning openly.
+
+**Consequences:** Museum ideas shape curation and presentation, not navigation names. The exhibition title remains provisional under D0004. Because the repository is public, drafts are public too: never commit private material or non-public employer information, even with a draft status.
+
+## 2026-12-28 — D0014: Keep content static and make 3D an enhancement
+
+**Decision:** Render all essential content as static HTML. Load Three.js scenes afterward, and always provide a complete version without 3D.
+
+**Context:** The owner wants to use Blender and Three.js without making recruiters wait or hiding content from search engines and assistive technology.
+
+**Consequences:** The owner's name, role, work, and contact links must never depend on a 3D scene loading. Scenes need a still-image fallback, reduced-motion support, and standard controls for every gesture. Main content should appear within 2.5 seconds on a mid-range phone. Set scene size limits when the first scene is built.
