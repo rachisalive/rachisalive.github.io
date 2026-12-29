@@ -73,6 +73,55 @@ Useful type/emoji pairings:
 | `ci` | 👷 | Continuous integration |
 | `licensing` | 📄 | License or rights documentation |
 
+## Branch naming
+
+Conventional Commits does not define branch names. This project adapts the same type and scope vocabulary so branches are easy to scan and align with their primary commit intent:
+
+```text
+type/scope/short-kebab-summary
+```
+
+If there is no meaningful scope, use:
+
+```text
+type/short-kebab-summary
+```
+
+Examples:
+
+```text
+feat/site/add-museum-lobby
+fix/site/correct-content-schema
+docs/governance/establish-branch-naming
+chore/site/upgrade-astro
+```
+
+Rules:
+
+- Use the same lowercase types as commit messages, such as `feat`, `fix`, `docs`, `chore`, `refactor`, `style`, `test`, `build`, `ci`, or `licensing`.
+- Use a lowercase scope when the affected area is clear, such as `site`, `docs`, `skills`, `licensing`, `governance`, or `journal`.
+- Use kebab-case for the summary; do not use spaces, parentheses, colons, underscores, or emoji in branch names.
+- Prefer a concise imperative or outcome-oriented summary, normally under 60 characters total.
+- Keep one milestone or tightly related concern per branch.
+- Choose the type from the branch's primary purpose; do not use `hotfix` as a branch type. Use `fix/...` even for urgent fixes.
+- Long-lived branches such as `main`, `master`, and `dev` are exempt.
+- Do not include secrets, private paths, unnecessary personal data, employer-confidential information, or confidential client/project names in branch names.
+- Branch names complement but do not replace properly formatted commit messages.
+
+## Pull request workflow
+
+Use pull requests as lightweight review gates even though this is currently a solo-developed project. The PR is a quality boundary, not a permission mechanism.
+
+- Treat `master` as the stable/default branch for the established site unless a future durable decision says otherwise.
+- Treat `dev` as the integration branch for next-generation work.
+- Create milestone branches from `dev` using the branch naming convention.
+- Open milestone PRs into `dev`; promote `dev` toward `master` only through a deliberate release decision.
+- Follow `docs/pr-strategy.md` and use `.github/pull_request_template.md`.
+- Keep PRs small, coherent, and reviewable in one sitting.
+- Run the `objective-pr-review` skill in a fresh session or separate agent context before merging non-trivial work.
+- Direct commits to `dev` should be rare; prefer a PR even for solo work.
+- Do not merge with failing verification, unresolved public-safety findings, unresolved objective-review blockers, or unclear rollback risk.
+
 ## TypeScript and file style
 
 - Use `camelCase` for variables and functions.
@@ -90,13 +139,15 @@ Use one milestone per session. At the start of every implementation session:
 1. Run `git status` before reading or changing files.
 2. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md`.
 3. Read the relevant prompt file in `docs/session-prompts/`.
-4. Confirm the session's milestone and non-goals before implementing.
-5. Keep diffs small and scoped to the milestone.
-6. Do not modify the existing Angular application unless explicitly requested.
-7. Run the relevant build before completion; for Astro work, run `npm run build` from `site/` after `nvm use`.
-8. Update `ENGINEERING_JOURNAL.md` at the end of the session.
-9. Add entries to `DECISIONS.md` only for durable architectural, product, licensing, or workflow decisions.
-10. Propose commit messages, but do not commit unless the user explicitly asks.
+4. Create or confirm a milestone branch using the branch naming convention.
+5. Confirm the session's milestone and non-goals before implementing.
+6. Keep diffs small and scoped to the milestone.
+7. Do not modify the existing Angular application unless explicitly requested.
+8. Run the relevant build before completion; for Astro work, run `npm run build` from `site/` after `nvm use`.
+9. Update `ENGINEERING_JOURNAL.md` at the end of the session.
+10. Add entries to `DECISIONS.md` only for durable architectural, product, licensing, or workflow decisions.
+11. For non-trivial PR work, run the `objective-pr-review` skill in a fresh session or separate agent context before merge.
+12. Propose commit messages, but do not commit unless the user explicitly asks.
 
 ## Engineering journal and decisions
 

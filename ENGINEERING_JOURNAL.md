@@ -86,3 +86,44 @@ This file records concise, durable session summaries. It is not a transcript and
 
 **Next-session resume prompt:**
 > Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, `DECISIONS.md`, and `docs/session-prompts/01-opus-design-critique.md`. Conduct the read-only product/design critique; do not implement or edit repository files unless explicitly asked to persist selected outcomes.
+
+---
+
+## 2026-12-28 — Session 0 follow-up: Branch naming and solo PR review strategy
+
+**Goal:** Establish branch naming conventions and a lightweight solo PR review strategy aligned with the repository's Conventional Commit + Gitmoji workflow.
+
+**Completed work:**
+- Added a branch naming section to `AGENTS.md` using `type/scope/short-kebab-summary` or `type/short-kebab-summary` when no scope is meaningful.
+- Added durable decisions D0007 and D0008 to `DECISIONS.md`.
+- Documented examples, length/casing rules, milestone scope, long-lived branch exemptions, public-safety constraints, and the rule that urgent fixes use `fix/...` rather than a separate `hotfix` type.
+- Added `docs/pr-strategy.md` for lightweight solo PR review, bias checks, software-currency judgment, risk/velocity balance, merge strategy, and mindful engineering.
+- Added `.github/pull_request_template.md` as the manual review checklist.
+- Added the portable `objective-pr-review` skill for evidence-based review in a fresh session or separate agent context.
+- Updated `AGENTS.md` with branch-based PR workflow and clarified that `master` is stable while `dev` is integration.
+- Re-ran the Astro production build under Node v26.15.1; `npm run build` passed and built one static page.
+
+**Findings:**
+- Conventional Commits standardizes commit messages, not branch names. The repository is therefore adapting its type/scope vocabulary rather than claiming a formal branch naming standard.
+- Long-lived branches such as `main`, `master`, and `dev` need explicit exemptions because they do not describe a single type-scoped milestone.
+- The repository's current remote default is `master`, while `dev` is the useful integration branch for next-generation work. The PR strategy preserves that reality instead of renaming branches prematurely.
+- The installed GitHub CLI binary is currently unusable on this machine because it targets the wrong CPU architecture, so PR creation may require browser flows or a corrected CLI installation.
+- GitHub automatically applies pull request templates only from the repository default branch. Until the template reaches `master`, PRs into `dev` may need the template copied manually.
+
+**Decisions:**
+- Added D0007: use Conventional Commit type and scope vocabulary for branch names.
+- Added D0008: use lightweight PR gates for solo development.
+
+**Corrections / mistakes:**
+- The first branch naming draft compressed scope and summary into one hyphenated segment. User feedback corrected the format to slash-separated `type/scope/short-kebab-summary`, which maps more clearly to `type(scope): summary` commit messages.
+
+**Open questions:**
+- Whether future pull request workflow should require the branch type to match the primary commit type or the pull request title type.
+- Whether GitHub branch protection or merge rules should be configured after the solo PR workflow is validated in practice.
+- Whether `dev` to `master` promotion should be milestone-based, date-based, or purely manual.
+
+**AI practice notes:**
+- When adapting a standard beyond its defined scope, state that explicitly instead of implying the standard covers the new use case.
+
+**Next-session resume prompt:**
+> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, `DECISIONS.md`, and `docs/session-prompts/01-opus-design-critique.md`. Conduct the read-only product/design critique; do not implement or edit repository files unless explicitly asked to persist selected outcomes.

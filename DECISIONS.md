@@ -63,3 +63,19 @@ This file is not a session journal. Record only decisions expected to matter acr
 **Context:** Small, inspectable increments are easier to review, license correctly, and keep public-safe.
 
 **Consequences:** Agents should avoid combining unrelated implementation, branding, deployment, and content work in one diff. Session prompts in `docs/session-prompts/` define milestone boundaries.
+
+## 2026-12-28 — D0007: Name branches with Conventional Commit type and scope vocabulary
+
+**Decision:** Use `type/scope/short-kebab-summary` for branch names, or `type/short-kebab-summary` when no meaningful scope exists. Branch types should use the same vocabulary as commit types. Long-lived branches such as `main`, `master`, and `dev` are exempt.
+
+**Context:** Conventional Commits standardizes commit messages, not branch names. Adapting the same type/scope vocabulary keeps branch intent visible and consistent with the repository's small-commit workflow without introducing a conflicting branching taxonomy.
+
+**Consequences:** Branch naming rules are documented in `AGENTS.md`. Agents should create branch names that reflect the primary type and scope of the milestone, keep them concise and kebab-case, and avoid `hotfix` as a type in favor of `fix/...`. Branch names do not replace properly formatted Conventional Commit + Gitmoji commit messages.
+
+## 2026-12-28 — D0008: Use lightweight PR gates for solo development
+
+**Decision:** Use `dev` as the integration branch for next-generation work and `master` as the stable/default branch for the established site. Create type/scope milestone branches from `dev`, open PRs into `dev`, use the pull request template, and run the `objective-pr-review` skill before merging non-trivial work. Promote `dev` toward `master` only through deliberate release decisions.
+
+**Context:** The repository is primarily maintained by one developer. PRs are useful as review boundaries even without a separate human approver. A lightweight solo PR process can counter confirmation, novelty, sunk-cost, speed, ownership, automation, and complexity biases while preserving fast iteration.
+
+**Consequences:** The detailed strategy lives in `docs/pr-strategy.md`, the merge checklist lives in `.github/pull_request_template.md`, and the evidence-based review workflow lives in `.agents/skills/objective-pr-review/SKILL.md`. Direct commits to `dev` should be rare. Squash merging is the default for focused PRs, while merge commits may be used when preserving independently meaningful commits is valuable.
