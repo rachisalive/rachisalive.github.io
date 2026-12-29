@@ -2,7 +2,10 @@ name: preview
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, edited, closed]
+    types: [opened, reopened, synchronize, edited]
+  # Runs even when the PR has conflicts. Has write access, so never check out PR code for this event.
+  pull_request_target:
+    types: [closed]
 
 permissions:
   contents: write
@@ -50,12 +53,40 @@ jobs:
         run: |
           npm ci
           npm run build -- --base "/preview/pr-${{ github.event.number }}/"
-      - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+      - id: preview
+        uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
         if: steps.plan.outputs.action != 'none'
         with:
           action: ${{ steps.plan.outputs.action }}
           source-dir: site/dist
           preview-branch: gh-pages
           umbrella-dir: preview
-          qr-code: false
+          comment: false
           wait-for-pages-deployment: true
+      - name: Comment on PR
+        if: steps.plan.outputs.action != 'none'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ACTION: ${{ steps.plan.outputs.action }}
+          EVENT: ${{ github.event.action }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          PR: ${{ github.event.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          URL: ${{ steps.preview.outputs.preview-url }}
+        run: |
+          if [ "$ACTION" = deploy ]; then
+            printf '%s\n' \
+              '### 🚀 Preview ready' '' \
+              "**[Open the preview]($URL)**" '' \
+              '| | |' '| --- | --- |' \
+              "| 📝 Commit | $SHA |" \
+              "| 🕒 Updated | $(date -u '+%Y-%m-%d %H:%M UTC') |" '' \
+              '_Updates on every push. Removed when this PR closes or no longer changes the site._' > comment.md
+          else
+            reason='this PR no longer changes the site'
+            if [ "$EVENT" = closed ]; then reason='this PR was closed'; fi
+            if [ "$MERGED" = true ]; then reason='this PR was merged 🎉'; fi
+            printf '%s\n' '### 🧹 Preview removed' '' "The preview was removed because $reason." > comment.md
+          fi
+          gh pr comment "$PR" --body-file comment.md --edit-last --create-if-none

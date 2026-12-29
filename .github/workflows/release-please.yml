@@ -3,7 +3,7 @@ name: release-please
 on:
   push:
     branches:
-      - dev
+      - main
 
 permissions:
   contents: write
@@ -16,6 +16,6 @@ jobs:
     steps:
       - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
-          target-branch: dev
+          target-branch: main
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json

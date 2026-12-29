@@ -130,16 +130,6 @@
               "devServerTarget": "rachisalive-github-io:serve:production"
             }
           }
-        },
-        "deploy": {
-          "builder": "angular-cli-ghpages:deploy",
-          "options": {
-            "baseHref": "/",
-            "name": "rachisalive",
-            "email": "rachelodumu@gmail.com",
-            "branch": "main",
-            "configuration": "production"
-          }
         }
       }
     }
