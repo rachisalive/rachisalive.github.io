@@ -86,3 +86,147 @@ This file records concise, durable session summaries. It is not a transcript and
 
 **Next-session resume prompt:**
 > Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, `DECISIONS.md`, and `docs/session-prompts/01-opus-design-critique.md`. Conduct the read-only product/design critique; do not implement or edit repository files unless explicitly asked to persist selected outcomes.
+
+---
+
+## 2026-12-28 — Session 0 follow-up: Branch naming and solo PR review strategy
+
+**Goal:** Establish branch naming conventions and a lightweight solo PR review strategy aligned with the repository's Conventional Commit + Gitmoji workflow.
+
+**Completed work:**
+- Added a branch naming section to `AGENTS.md` using `type/scope/short-kebab-summary` or `type/short-kebab-summary` when no scope is meaningful.
+- Added durable decisions D0007 and D0008 to `DECISIONS.md`.
+- Documented examples, length/casing rules, milestone scope, long-lived branch exemptions, public-safety constraints, and the rule that urgent fixes use `fix/...` rather than a separate `hotfix` type.
+- Added `docs/pr-strategy.md` for lightweight solo PR review, bias checks, software-currency judgment, risk/velocity balance, merge strategy, and mindful engineering.
+- Added `.github/pull_request_template.md` as the manual review checklist.
+- Added the portable `objective-pr-review` skill for evidence-based review in a fresh session or separate agent context.
+- Updated `AGENTS.md` with branch-based PR workflow and documented the then-current assumption that the legacy deployment branch was stable while `dev` was integration.
+- Re-ran the Astro production build under Node v26.15.1; `npm run build` passed and built one static page.
+
+**Findings:**
+- Conventional Commits standardizes commit messages, not branch names. The repository is therefore adapting its type/scope vocabulary rather than claiming a formal branch naming standard.
+- Long-lived branches such as `main` and `dev` need explicit exemptions because they do not describe a single type-scoped milestone.
+- The repository's remote default at that time was the legacy deployment branch, while `dev` was the useful integration branch for next-generation work. Later investigation showed that the deployment branch contained generated artifacts rather than source.
+- The originally installed GitHub CLI binary was unusable on this machine because it targeted the wrong CPU architecture. A corrected arm64 GitHub CLI v2.108.0 was installed, but its stored credentials were invalid, so PR creation still requires reauthentication or browser sign-in.
+- GitHub automatically applies pull request templates only from the repository default branch. Until the branch/deployment architecture is coherent, PRs into `dev` may need the template copied manually.
+
+**Decisions:**
+- Added D0007: use Conventional Commit type and scope vocabulary for branch names.
+- Added D0008: use lightweight PR gates for solo development.
+
+**Corrections / mistakes:**
+- The first branch naming draft compressed scope and summary into one hyphenated segment. User feedback corrected the format to slash-separated `type/scope/short-kebab-summary`, which maps more clearly to `type(scope): summary` commit messages.
+
+**Open questions:**
+- Whether future pull request workflow should require the branch type to match the primary commit type or the pull request title type.
+- Whether GitHub branch protection or merge rules should be configured after the solo PR workflow is validated in practice.
+- Whether release/deployment promotion should be milestone-based, date-based, or purely manual.
+
+**AI practice notes:**
+- When adapting a standard beyond its defined scope, state that explicitly instead of implying the standard covers the new use case.
+
+**Next-session resume prompt:**
+> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, `DECISIONS.md`, and `docs/session-prompts/01-opus-design-critique.md`. Conduct the read-only product/design critique; do not implement or edit repository files unless explicitly asked to persist selected outcomes.
+
+---
+
+## 2026-12-28 — Session 0 follow-up: Pull request template refinement
+
+**Goal:** Research concise, visually scannable pull request templates and refine the repository template around Conventional Commit + Gitmoji workflow, testing evidence, release notes, screenshots, and review emoji triage.
+
+**Completed work:**
+- Researched pull request template practices from a survey of popular open-source repositories, SoundCloud's template guidance, and contemporary PR-description guidance.
+- Redesigned `.github/pull_request_template.md` with visible sections for description, type/scope, testing, risk/rollback, release notes, screenshots, non-goals, and a concise review checklist.
+- Added collapsible sections for the Conventional Commit + Gitmoji reference, extended mindful-engineering checklist, implementation notes, and follow-ups.
+- Added a visible PR review emoji guide covering blocking, defect, verification, security/licensing, clarification, suggestion, and praise/confirmation markers.
+- Added pull request template design principles to `docs/pr-strategy.md`.
+
+**Findings:**
+- The most common visible open-source templates center on two prompts: what changed/why and how it was verified. Long checklists are most useful for high-volume projects and can otherwise impose unnecessary form-filling cost.
+- SoundCloud's template demonstrates the value of scope, implementation notes, screenshots, concrete test steps, and a compact review-feedback emoji guide.
+- Markdown comments, task lists, tables, code blocks, and collapsible `<details>` sections can keep a rendered PR easy to scan while preserving deeper guidance for authors and reviewers.
+- Release-note sections are most valuable when tied to automation, but a concise manual release-note block can still support deliberate release/deployment promotion.
+- Gitmoji is formally a commit-message emoji convention. This repository adapts emoji markers locally for PR review triage rather than treating that adaptation as part of the Gitmoji standard.
+- Markdown hard-break trailing spaces conflict with the repository's whitespace hygiene; bullets are a cleaner way to keep template fields visually separate.
+
+**Decisions:**
+- Keep screenshots/recordings visible in the template because visual evidence is high-value for UI work and the section can be deleted for non-visual changes.
+- Keep extended bias, software-currency, engineering-quality, implementation, and follow-up prompts in collapsible sections so the first rendered view remains concise.
+- Treat release notes as manual one-sentence summaries unless release automation is added later.
+
+**Corrections / mistakes:**
+- The first redesign placed screenshots inside an optional collapsed section. User feedback clarified that screenshots are a valued first-class section, so the template now keeps them visible.
+- The first redesign used Markdown trailing-space hard breaks. Those were replaced with bullets so `git diff --check` remains clean.
+
+**Open questions:**
+- Whether release-note automation should eventually generate release notes from Conventional Commit titles during release/deployment promotion.
+- Whether the review emoji guide should remain minimal or expand after several real PRs reveal how it is used in practice.
+
+**AI practice notes:**
+- Research should inform the design but not automatically maximize template length; fields must earn their place by giving reviewers information the diff cannot provide.
+- User feedback about workplace familiarity is product context, but it should be adapted to this solo repository's risk and scale rather than copied wholesale.
+
+**Next-session resume prompt:**
+> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, `DECISIONS.md`, and `docs/pr-strategy.md`. Review the open foundation and stacked PR-strategy pull requests, run `objective-pr-review` in a fresh context before merging non-trivial work, and merge in dependency order only after review is complete.
+
+---
+
+## 2026-12-28 — Session 0 follow-up: Template simplification, inclusive terminology, and release-please
+
+**Goal:** Simplify the pull request template, adopt more inclusive branch/language conventions, and choose a durable release-notes model.
+
+**Completed work:**
+- Reduced `.github/pull_request_template.md` from 141 raw lines and approximately 49 first-glance visible lines to 79 raw lines and approximately 35 first-glance visible lines.
+- Moved Conventional Commit + Gitmoji title guidance into non-rendering HTML comments.
+- Merged the core review checklist into `Testing`, kept concise `Screenshots` and `Release notes` sections, retained one compact collapsible mindful-review prompt, and shortened the review emoji guide.
+- Compared manual curated release notes, GitHub-generated release notes, and `release-please`; the user selected `release-please`.
+- Added `.github/workflows/release-please.yml`, `release-please-config.json`, `.release-please-manifest.json`, `version.txt`, and `CHANGELOG.md` using the `simple` manifest release strategy targeting `dev`.
+- Pinned `release-please-action` to the v5.0.4 commit rather than using a floating tag.
+- Renamed the legacy deployment branch to `main` after explicit user confirmation despite the artifact-branch mismatch and possible Pages interruption.
+- Updated `angular.json` so the legacy Angular deployment configuration targets `main`.
+- Updated governance, decisions, and journal language to use inclusive terminology. Added D0009 and D0010.
+- Updated the Angular CLI documentation link to use that project's current default branch name.
+- Ran a `release-please` v17.13.1 dry run against the remote strategy branch; it recognized the bootstrap SHA and correctly opened zero release PRs because no user-facing `feat`/`fix` commits exist yet.
+- Renamed the visible PR template section from `Summary` to `Description`.
+- Standardized commit subjects and PR titles as `type(scope): short imperative summary ✨` so titles are cleaner while remaining compatible with squash merging and `release-please`.
+
+**Findings:**
+- The legacy branch previously treated as stable was not a normal source branch. It contained generated GitHub Pages deployment output, while `dev` contained the actual source tree.
+- GitHub Pages was configured for legacy publishing from that deployment branch at the repository root. After the rename, the Pages source reported `main` and the most recent Pages build completed successfully.
+- The branch rename was accompanied by a GitHub-created `Delete CNAME` commit on `main`. The Pages configuration already reported no custom domain before the rename, and the file remains recoverable from the parent commit if needed.
+- The local `main` branch had pre-existing divergence from the remote deployment branch and was left otherwise untouched; it should not be treated as authoritative.
+- GitHub pull request templates auto-populate only from the repository default branch. Because the default branch is currently the deployment-artifact branch rather than the `dev` source branch, the template still must be copied manually until deployment/default-branch architecture is migrated.
+- `release-please` fits this project better than fully automatic publishing because it preserves a release PR as a deliberate human review gate. Its manifest/bootstrap configuration prevents legacy non-Conventional Commit history from becoming release-note input.
+- The repository squash-merge setting uses the PR title plus commit details, but `release-please` parses the final squash commit subject as one release-note unit. A pipe-separated visual title would be ignored unless manually corrected during merge.
+- `release-please-action` v5 requires Node 24 in the GitHub Actions runtime; v5.0.4 was current, published more than seven days before adoption, and had only a small release-please dependency bump in its latest patch.
+- Two unavoidable legacy compatibility terms remain in frozen Angular files: one upstream Protractor URL whose repository still uses its old default branch name, and one legacy TSLint rule key. They are compatibility literals, not project terminology.
+
+**Decisions:**
+- Added D0009: rename the legacy deployment branch and use inclusive language while recognizing that `main` is a transitional deployment-artifact branch.
+- Added D0010: use `release-please` with the `simple` manifest strategy targeting `dev` for release notes.
+- Kept release-note impact in the PR template as a concise checkbox because `release-please` derives notes primarily from Conventional Commit subjects.
+- Added D0011: use release-please-compatible commit/PR titles with an imperative summary and trailing Gitmoji-inspired Unicode emoji.
+
+**Corrections / mistakes:**
+- The initial branch strategy treated the legacy deployment branch as though it were a stable source branch. Inspecting the branch contents showed that it was generated deployment output, so the topology documentation was corrected.
+- The first template iteration put detailed Conventional Commit guidance in a visible collapsible reference. User feedback correctly moved that guidance into non-rendering comments and favored shorter `Testing` and `Screenshots` sections.
+- The first release-notes iteration assumed manual notes might remain the primary model. Comparing options led to `release-please` as the selected system of record.
+- The simplified template initially used `Summary`; user feedback corrected the visible section name to the clearer workplace-aligned term `Description`.
+- The first title-format draft placed the emoji immediately after the type/scope prefix. User feedback favored a cleaner visual title, and the final compromise keeps the machine-readable prefix while moving the emoji to the end.
+- The first trailing-emoji draft capitalized the summary like a title. User feedback corrected the project convention back to an all-lowercase imperative summary.
+
+**Open questions:**
+- How should the future deployment migration separate source, release, and artifact branches without interrupting the live site?
+- Should the repository default branch eventually become `dev` or a new source-oriented stable branch after deployment migration?
+- Was removing the legacy `CNAME` file acceptable long-term, or should a custom domain be restored deliberately?
+- How should the pre-existing divergent local `main` branch be reconciled or archived without losing any intentionally kept local work?
+- Will the default GitHub token provide sufficient `release-please` behavior once future CI checks exist?
+- Should the bootstrap SHA be replaced by normal tag-based release history after the first successful release?
+
+**AI practice notes:**
+- Branch names alone do not reveal branch semantics; inspect branch contents and deployment configuration before designing topology.
+- User preferences should be honored, but agents should still surface operational risks and confirm before changing live publishing infrastructure.
+- A template can become shorter by moving reference material into comments and combining related checklists rather than deleting the judgment those prompts represent.
+
+**Next-session resume prompt:**
+> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, `DECISIONS.md`, and `docs/pr-strategy.md`. Review PR #2 and stacked PR #3 in dependency order with a fresh `objective-pr-review`; pay special attention to the transitional `main` deployment-artifact branch, the release-please workflow, and the need for a future deployment migration before merging.

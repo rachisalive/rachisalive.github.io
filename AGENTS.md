@@ -37,23 +37,25 @@ Do not use the root Angular `package.json` scripts for Astro work.
 
 ## Commit style
 
-Use small, logical Conventional Commits with Gitmoji in the subject:
+Use small, logical Conventional Commits with a Gitmoji-inspired intent emoji in the subject:
 
 ```text
-type(scope): <emoji> short imperative summary
+type(scope): short imperative summary ✨
 ```
 
 Example:
 
 ```text
-feat(site): ✨ add museum lobby
+feat(site): add museum lobby ✨
 ```
 
 Rules:
 
 - Use lowercase types and scopes.
-- Use the imperative mood in the subject.
-- Keep the subject concise, preferably under 72 characters.
+- Keep the exact `type(scope):` prefix machine-readable so squash-merge subjects remain compatible with `release-please`.
+- Use an all-lowercase imperative summary.
+- Put one actual Unicode emoji at the end of the subject; do not use `:shortcode:` text.
+- Keep the subject concise, preferably under 72 characters including the emoji.
 - Put context, rationale, and licensing notes in the commit body when needed.
 - Do not commit unless the user explicitly asks.
 - When changes span unrelated concerns, propose separate small commits instead of one broad commit.
@@ -73,6 +75,64 @@ Useful type/emoji pairings:
 | `ci` | 👷 | Continuous integration |
 | `licensing` | 📄 | License or rights documentation |
 
+## Branch naming
+
+Conventional Commits does not define branch names. This project adapts the same type and scope vocabulary so branches are easy to scan and align with their primary commit intent:
+
+```text
+type/scope/short-kebab-summary
+```
+
+If there is no meaningful scope, use:
+
+```text
+type/short-kebab-summary
+```
+
+Examples:
+
+```text
+feat/site/add-museum-lobby
+fix/site/correct-content-schema
+docs/governance/establish-branch-naming
+chore/site/upgrade-astro
+```
+
+Rules:
+
+- Use the same lowercase types as commit messages, such as `feat`, `fix`, `docs`, `chore`, `refactor`, `style`, `test`, `build`, `ci`, or `licensing`.
+- Use a lowercase scope when the affected area is clear, such as `site`, `docs`, `skills`, `licensing`, `governance`, or `journal`.
+- Use kebab-case for the summary; do not use spaces, parentheses, colons, underscores, or emoji in branch names.
+- Prefer a concise imperative or outcome-oriented summary, normally under 60 characters total.
+- Keep one milestone or tightly related concern per branch.
+- Choose the type from the branch's primary purpose; do not use `hotfix` as a branch type. Use `fix/...` even for urgent fixes.
+- Long-lived branches such as `main` and `dev` are exempt.
+- Do not include secrets, private paths, unnecessary personal data, employer-confidential information, or confidential client/project names in branch names.
+- Branch names complement but do not replace properly formatted commit messages.
+
+## Inclusive language
+
+- Use `main` and `dev` branch names and neutral terms such as stable, default, primary, release, or deployment-artifact branch.
+- Use precise alternatives such as `allowlist` and `denylist` when list semantics are needed.
+- Do not introduce outdated exclusionary metaphors in new code, documentation, branch names, comments, commit messages, or review language.
+- Literal third-party URLs, API names, or legacy configuration keys may remain in frozen legacy files when changing them would break compatibility; do not propagate them into new work.
+
+## Pull request workflow
+
+Use pull requests as lightweight review gates even though this is currently a solo-developed project. The PR is a quality boundary, not a permission mechanism.
+
+- Treat `dev` as the integration/source branch for next-generation work.
+- Treat `main` as the legacy GitHub Pages deployment-artifact branch, not the stable source of truth, until deployment migration is designed.
+- Create milestone branches from `dev` using the branch naming convention.
+- Open milestone PRs into `dev`; do not open source-work PRs into `main` while it remains a deployment-artifact branch.
+- Treat release/deployment promotion as a separate deliberate decision.
+- Use `release-please` release PRs as the release-notes review gate; do not auto-merge them.
+- Follow `docs/pr-strategy.md` and use `.github/pull_request_template.md`.
+- Keep PRs small, coherent, and reviewable in one sitting.
+- Run the `objective-pr-review` skill in a fresh session or separate agent context before merging non-trivial work.
+- Direct commits to `dev` should be rare; prefer a PR even for solo work.
+- Do not merge with failing verification, unresolved public-safety findings, unresolved objective-review blockers, or unclear rollback risk.
+
 ## TypeScript and file style
 
 - Use `camelCase` for variables and functions.
@@ -90,13 +150,15 @@ Use one milestone per session. At the start of every implementation session:
 1. Run `git status` before reading or changing files.
 2. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md`.
 3. Read the relevant prompt file in `docs/session-prompts/`.
-4. Confirm the session's milestone and non-goals before implementing.
-5. Keep diffs small and scoped to the milestone.
-6. Do not modify the existing Angular application unless explicitly requested.
-7. Run the relevant build before completion; for Astro work, run `npm run build` from `site/` after `nvm use`.
-8. Update `ENGINEERING_JOURNAL.md` at the end of the session.
-9. Add entries to `DECISIONS.md` only for durable architectural, product, licensing, or workflow decisions.
-10. Propose commit messages, but do not commit unless the user explicitly asks.
+4. Create or confirm a milestone branch using the branch naming convention.
+5. Confirm the session's milestone and non-goals before implementing.
+6. Keep diffs small and scoped to the milestone.
+7. Do not modify the existing Angular application unless explicitly requested.
+8. Run the relevant build before completion; for Astro work, run `npm run build` from `site/` after `nvm use`.
+9. Update `ENGINEERING_JOURNAL.md` at the end of the session.
+10. Add entries to `DECISIONS.md` only for durable architectural, product, licensing, or workflow decisions.
+11. For non-trivial PR work, run the `objective-pr-review` skill in a fresh session or separate agent context before merge.
+12. Propose commit messages, but do not commit unless the user explicitly asks.
 
 ## Engineering journal and decisions
 

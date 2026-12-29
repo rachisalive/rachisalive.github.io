@@ -76,6 +76,6 @@ Before finishing:
 3. Review the diff for accidental Angular changes, implementation scope creep, licensing problems, or private data.
 4. Update `ENGINEERING_JOURNAL.md` with the goal, completed work, findings, decisions, corrections/mistakes, open questions, AI practice notes, and a next-session resume prompt.
 5. Add to `DECISIONS.md` only if the content model or workflow created a durable decision.
-6. Propose small Conventional Commit + Gitmoji commit messages using `type(scope): <emoji> short imperative summary`.
+6. Propose small Conventional Commit + Gitmoji-inspired commit messages using `type(scope): short imperative summary ✨`.
 7. Do not commit unless the user explicitly asks.
 8. End with a concise summary of changed files, verification results, open questions, and the recommended next milestone.
