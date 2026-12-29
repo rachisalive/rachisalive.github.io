@@ -107,7 +107,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - Conventional Commits standardizes commit messages, not branch names. The repository is therefore adapting its type/scope vocabulary rather than claiming a formal branch naming standard.
 - Long-lived branches such as `main`, `master`, and `dev` need explicit exemptions because they do not describe a single type-scoped milestone.
 - The repository's current remote default is `master`, while `dev` is the useful integration branch for next-generation work. The PR strategy preserves that reality instead of renaming branches prematurely.
-- The installed GitHub CLI binary is currently unusable on this machine because it targets the wrong CPU architecture, so PR creation may require browser flows or a corrected CLI installation.
+- The originally installed GitHub CLI binary was unusable on this machine because it targeted the wrong CPU architecture. A corrected arm64 GitHub CLI v2.108.0 was installed, but its stored credentials were invalid, so PR creation still requires reauthentication or browser sign-in.
 - GitHub automatically applies pull request templates only from the repository default branch. Until the template reaches `master`, PRs into `dev` may need the template copied manually.
 
 **Decisions:**
