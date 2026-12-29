@@ -5,11 +5,18 @@ This strategy is for a repository maintained primarily by one developer. Its pur
 ## Branch topology
 
 - `dev` is the integration/source branch for next-generation work.
-- `main` is currently the legacy GitHub Pages deployment-artifact branch. It is not the stable source of truth and should not receive source-work PRs while it contains generated deployment output.
+- `main` holds legacy generated output and no longer serves the site. It should not receive source-work PRs until it is migrated to the production source branch.
+- `gh-pages` is the deployment-artifact branch that GitHub Pages serves. Only GitHub Actions should write to it.
 - Milestone branches use the repository branch convention: `type/scope/short-kebab-summary`.
 - Create milestone branches from the current `dev` unless a deliberate stacked-PR dependency requires otherwise.
 - Open milestone PRs into `dev`.
-- Treat release/deployment promotion as a separate deliberate decision; do not assume every merge to `dev` is releasable or deployable.
+- Until `main` is migrated, merging `site/` changes to `dev` deploys them to production.
+
+## PR previews
+
+- PRs that change `site/` get a public preview at `/preview/pr-<number>/`, linked in a PR comment and removed when the PR closes.
+- Previews are public and remain in `gh-pages` history after removal. Do not put private drafts in them.
+- PRs from forks do not get previews.
 
 ## Default milestone workflow
 

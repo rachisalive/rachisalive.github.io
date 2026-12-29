@@ -103,3 +103,11 @@ This file is not a session journal. Record only decisions expected to matter acr
 **Context:** A visually simpler pipe-separated title format would not parse as a Conventional Commit and could cause changes to disappear silently from generated release notes. Moving the emoji to the end provides a cleaner title style while preserving release automation. This is a local adaptation that uses Gitmoji emoji meanings but not Gitmoji's traditional leading placement.
 
 **Consequences:** Historical commits do not need to be rewritten. Future PR titles and squash-merge commit subjects must retain the machine-readable prefix. Use Unicode emoji consistently rather than shortcode text such as `:sparkles:` so subjects do not depend on platform-specific shortcode rendering. Branch-commit details in a squash body remain useful context but do not become independent changelog entries.
+
+## 2026-12-28 — D0012: Host production and PR previews on GitHub Pages from one repository
+
+**Decision:** Serve GitHub Pages from a `gh-pages` branch written only by GitHub Actions. Production lives at the root and PR previews live at `/preview/pr-<number>/`. The target branch model is short-lived PR branches merged into `main` as the production source, without a permanent `dev` or QA branch. This supersedes the topology in D0008 and D0009 once `main` is migrated.
+
+**Context:** The owner wants free live previews without a second repository. GitHub Pages allows one custom domain per repository, so a separate preview subdomain would need another repository or host.
+
+**Consequences:** Until the migration, `dev` remains the source branch and merging `site/` changes to it deploys production. Site links must respect Astro's base path. Previews are public and share an origin with production. Cloudflare remains an option if subdomain previews become worthwhile.

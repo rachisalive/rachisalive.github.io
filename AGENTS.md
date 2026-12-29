@@ -122,10 +122,12 @@ Rules:
 Use pull requests as lightweight review gates even though this is currently a solo-developed project. The PR is a quality boundary, not a permission mechanism.
 
 - Treat `dev` as the integration/source branch for next-generation work.
-- Treat `main` as the legacy GitHub Pages deployment-artifact branch, not the stable source of truth, until deployment migration is designed.
+- Treat `main` as a legacy branch of generated output, not the source of truth, until it is migrated to the production source branch.
+- Never edit `gh-pages` by hand. GitHub Actions writes production to its root and PR previews to `preview/pr-<number>/`.
+- Build internal links and asset URLs in `site/` from `import.meta.env.BASE_URL` so they work inside PR previews.
 - Create milestone branches from `dev` using the branch naming convention.
 - Open milestone PRs into `dev`; do not open source-work PRs into `main` while it remains a deployment-artifact branch.
-- Treat release/deployment promotion as a separate deliberate decision.
+- Until `main` is migrated, merging `site/` changes to `dev` deploys them to production.
 - Use `release-please` release PRs as the release-notes review gate; do not auto-merge them.
 - Follow `docs/pr-strategy.md` and use `.github/pull_request_template.md`.
 - Keep PRs small, coherent, and reviewable in one sitting.

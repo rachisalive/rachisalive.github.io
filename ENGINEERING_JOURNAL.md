@@ -230,3 +230,25 @@ This file records concise, durable session summaries. It is not a transcript and
 
 **Next-session resume prompt:**
 > Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, `DECISIONS.md`, and `docs/pr-strategy.md`. Review PR #2 and stacked PR #3 in dependency order with a fresh `objective-pr-review`; pay special attention to the transitional `main` deployment-artifact branch, the release-please workflow, and the need for a future deployment migration before merging.
+
+---
+
+## 2026-12-28 — PR previews and Astro deployment
+
+**Goal:** Add free live PR previews and deploy the Astro site with GitHub Actions.
+
+**Completed work:**
+- Seeded `gh-pages` from the live files and switched the GitHub Pages source to it from `main`.
+- Added `preview.yml` for PR previews and `deploy.yml` for production, with actions pinned to commits.
+- Made favicon URLs respect the Astro base path and excluded `/preview/` from crawlers.
+- Added D0012.
+
+**Findings:**
+- GitHub Pages supports one custom domain per repository, so previews use a path instead of a subdomain.
+- `rachelodumu.com` still resolves to Squarespace.
+
+**Open questions:**
+- Migrating source to `main` must preserve its legacy history. It must also update `release-please`, `deploy.yml`, and the legacy `angular.json` deployment target.
+
+**Next-session resume prompt:**
+> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md` (especially D0012). Confirm production serves the Astro build, then plan the `main` source migration and custom domain setup.
