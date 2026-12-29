@@ -31,7 +31,7 @@ Direct commits to `dev` should be rare. Prefer PRs even as a solo developer beca
 
 The template should be useful at first glance in rendered Markdown rather than becoming a wall of instructions.
 
-- Keep the visible sections focused on summary, testing/review evidence, risk/rollback, release notes, screenshots, and concise notes.
+- Keep the visible sections focused on description, testing/review evidence, risk/rollback, release notes, screenshots, and concise notes.
 - Put author guidance, including the Conventional Commit + Gitmoji title reference, in HTML comments when it should disappear after the author fills in the template.
 - Use collapsible sections sparingly for optional depth, such as mindful review prompts, rather than for information every reviewer needs.
 - Use emojis sparingly as visual anchors; they should aid scanning rather than decorate every line.

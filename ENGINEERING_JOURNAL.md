@@ -187,6 +187,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - Updated governance, decisions, and journal language to use inclusive terminology. Added D0009 and D0010.
 - Updated the Angular CLI documentation link to use that project's current default branch name.
 - Ran a `release-please` v17.13.1 dry run against the remote strategy branch; it recognized the bootstrap SHA and correctly opened zero release PRs because no user-facing `feat`/`fix` commits exist yet.
+- Renamed the visible PR template section from `Summary` to `Description`.
 
 **Findings:**
 - The legacy branch previously treated as stable was not a normal source branch. It contained generated GitHub Pages deployment output, while `dev` contained the actual source tree.
@@ -207,6 +208,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - The initial branch strategy treated the legacy deployment branch as though it were a stable source branch. Inspecting the branch contents showed that it was generated deployment output, so the topology documentation was corrected.
 - The first template iteration put detailed Conventional Commit guidance in a visible collapsible reference. User feedback correctly moved that guidance into non-rendering comments and favored shorter `Testing` and `Screenshots` sections.
 - The first release-notes iteration assumed manual notes might remain the primary model. Comparing options led to `release-please` as the selected system of record.
+- The simplified template initially used `Summary`; user feedback corrected the visible section name to the clearer workplace-aligned term `Description`.
 
 **Open questions:**
 - How should the future deployment migration separate source, release, and artifact branches without interrupting the live site?

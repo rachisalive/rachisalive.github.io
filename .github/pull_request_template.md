@@ -6,7 +6,7 @@ Use `!` or `BREAKING CHANGE:` for breaking changes. `licensing` is a project-spe
 Keep the rendered PR scannable. Delete sections that do not apply.
 -->
 
-## 🧾 Summary
+## 🧾 Description
 
 <!-- What changed and why, in 1–3 short bullets. -->
 
