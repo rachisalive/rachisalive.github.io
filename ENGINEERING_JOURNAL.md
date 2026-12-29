@@ -127,3 +127,44 @@ This file records concise, durable session summaries. It is not a transcript and
 
 **Next-session resume prompt:**
 > Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, `DECISIONS.md`, and `docs/session-prompts/01-opus-design-critique.md`. Conduct the read-only product/design critique; do not implement or edit repository files unless explicitly asked to persist selected outcomes.
+
+---
+
+## 2026-12-28 — Session 0 follow-up: Pull request template refinement
+
+**Goal:** Research concise, visually scannable pull request templates and refine the repository template around Conventional Commit + Gitmoji workflow, testing evidence, release notes, screenshots, and review emoji triage.
+
+**Completed work:**
+- Researched pull request template practices from a survey of popular open-source repositories, SoundCloud's template guidance, and contemporary PR-description guidance.
+- Redesigned `.github/pull_request_template.md` with visible sections for description, type/scope, testing, risk/rollback, release notes, screenshots, non-goals, and a concise review checklist.
+- Added collapsible sections for the Conventional Commit + Gitmoji reference, extended mindful-engineering checklist, implementation notes, and follow-ups.
+- Added a visible PR review emoji guide covering blocking, defect, verification, security/licensing, clarification, suggestion, and praise/confirmation markers.
+- Added pull request template design principles to `docs/pr-strategy.md`.
+
+**Findings:**
+- The most common visible open-source templates center on two prompts: what changed/why and how it was verified. Long checklists are most useful for high-volume projects and can otherwise impose unnecessary form-filling cost.
+- SoundCloud's template demonstrates the value of scope, implementation notes, screenshots, concrete test steps, and a compact review-feedback emoji guide.
+- Markdown comments, task lists, tables, code blocks, and collapsible `<details>` sections can keep a rendered PR easy to scan while preserving deeper guidance for authors and reviewers.
+- Release-note sections are most valuable when tied to automation, but a concise manual release-note block is still useful for this repository's deliberate `dev`-to-`master` promotion workflow.
+- Gitmoji is formally a commit-message emoji convention. This repository adapts emoji markers locally for PR review triage rather than treating that adaptation as part of the Gitmoji standard.
+- Markdown hard-break trailing spaces conflict with the repository's whitespace hygiene; bullets are a cleaner way to keep template fields visually separate.
+
+**Decisions:**
+- Keep screenshots/recordings visible in the template because visual evidence is high-value for UI work and the section can be deleted for non-visual changes.
+- Keep extended bias, software-currency, engineering-quality, implementation, and follow-up prompts in collapsible sections so the first rendered view remains concise.
+- Treat release notes as manual one-sentence summaries unless release automation is added later.
+
+**Corrections / mistakes:**
+- The first redesign placed screenshots inside an optional collapsed section. User feedback clarified that screenshots are a valued first-class section, so the template now keeps them visible.
+- The first redesign used Markdown trailing-space hard breaks. Those were replaced with bullets so `git diff --check` remains clean.
+
+**Open questions:**
+- Whether release-note automation should eventually generate release notes from Conventional Commit titles during `dev`-to-`master` promotion.
+- Whether the review emoji guide should remain minimal or expand after several real PRs reveal how it is used in practice.
+
+**AI practice notes:**
+- Research should inform the design but not automatically maximize template length; fields must earn their place by giving reviewers information the diff cannot provide.
+- User feedback about workplace familiarity is product context, but it should be adapted to this solo repository's risk and scale rather than copied wholesale.
+
+**Next-session resume prompt:**
+> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, `DECISIONS.md`, and `docs/pr-strategy.md`. Review the open foundation and stacked PR-strategy pull requests, run `objective-pr-review` in a fresh context before merging non-trivial work, and merge in dependency order only after review is complete.

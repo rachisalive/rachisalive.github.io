@@ -27,6 +27,20 @@ GitHub automatically applies pull request templates only when they exist on the 
 
 Direct commits to `dev` should be rare. Prefer PRs even as a solo developer because the PR is the review boundary, not a permission mechanism.
 
+## Pull request template design
+
+The template should be useful at first glance in rendered Markdown rather than becoming a wall of instructions.
+
+- Keep the visible sections focused on description, type/scope, verification, risk/rollback, release notes, non-goals, and the core review checklist.
+- Put instructions in HTML comments when they should disappear after the author fills in the template.
+- Use collapsible sections for reference material, optional evidence, implementation notes, and extended checklists.
+- Use emojis sparingly as visual anchors; they should aid scanning rather than decorate every line.
+- Keep screenshots or recordings visible in the template because visual evidence is faster to review than prose, while allowing non-visual PRs to delete the section.
+- Adapt a compact emoji guide for PR review comments. Gitmoji is formally a commit-message convention, so review markers are a local severity/triage adaptation rather than a claim about the Gitmoji standard.
+- Use Conventional Commit + Gitmoji titles so the PR remains compatible with the repository commit convention.
+- Prefer evidence a future CI pipeline cannot infer, such as manual verification steps, risk judgment, rollback notes, and what remains unproven. Do not use checklist boxes merely to restate CI status.
+- Keep release notes manual and concise unless or until release automation is added.
+
 ## PR size and scope
 
 A good solo PR is:
