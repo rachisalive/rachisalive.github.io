@@ -1,7 +1,8 @@
 <!--
-PR title: `type(scope): <emoji> short imperative summary`
-Example: `feat(site): ✨ add museum lobby`
+PR title: `type(scope): Short imperative summary ✨`
+Example: `feat(site): Add museum lobby ✨`
 Types: `feat` ✨, `fix` 🐛, `docs` 📝, `chore` 🔧, `refactor` ♻️, `perf` ⚡, `test` ✅, `build` 📦, `ci` 👷, `licensing` 📄
+Keep the exact `type(scope):` prefix so squash merges remain release-please compatible. Use a real trailing emoji, not a `:shortcode:`.
 Use `!` or `BREAKING CHANGE:` for breaking changes. `licensing` is a project-specific type extension.
 Keep the rendered PR scannable. Delete sections that do not apply.
 -->

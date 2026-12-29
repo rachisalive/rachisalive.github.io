@@ -188,6 +188,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - Updated the Angular CLI documentation link to use that project's current default branch name.
 - Ran a `release-please` v17.13.1 dry run against the remote strategy branch; it recognized the bootstrap SHA and correctly opened zero release PRs because no user-facing `feat`/`fix` commits exist yet.
 - Renamed the visible PR template section from `Summary` to `Description`.
+- Standardized commit subjects and PR titles as `type(scope): Short imperative summary ✨` so titles are cleaner while remaining compatible with squash merging and `release-please`.
 
 **Findings:**
 - The legacy branch previously treated as stable was not a normal source branch. It contained generated GitHub Pages deployment output, while `dev` contained the actual source tree.
@@ -196,6 +197,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - The local `main` branch had pre-existing divergence from the remote deployment branch and was left otherwise untouched; it should not be treated as authoritative.
 - GitHub pull request templates auto-populate only from the repository default branch. Because the default branch is currently the deployment-artifact branch rather than the `dev` source branch, the template still must be copied manually until deployment/default-branch architecture is migrated.
 - `release-please` fits this project better than fully automatic publishing because it preserves a release PR as a deliberate human review gate. Its manifest/bootstrap configuration prevents legacy non-Conventional Commit history from becoming release-note input.
+- The repository squash-merge setting uses the PR title plus commit details, but `release-please` parses the final squash commit subject as one release-note unit. A pipe-separated visual title would be ignored unless manually corrected during merge.
 - `release-please-action` v5 requires Node 24 in the GitHub Actions runtime; v5.0.4 was current, published more than seven days before adoption, and had only a small release-please dependency bump in its latest patch.
 - Two unavoidable legacy compatibility terms remain in frozen Angular files: one upstream Protractor URL whose repository still uses its old default branch name, and one legacy TSLint rule key. They are compatibility literals, not project terminology.
 
@@ -203,12 +205,14 @@ This file records concise, durable session summaries. It is not a transcript and
 - Added D0009: rename the legacy deployment branch and use inclusive language while recognizing that `main` is a transitional deployment-artifact branch.
 - Added D0010: use `release-please` with the `simple` manifest strategy targeting `dev` for release notes.
 - Kept release-note impact in the PR template as a concise checkbox because `release-please` derives notes primarily from Conventional Commit subjects.
+- Added D0011: use release-please-compatible commit/PR titles with an imperative summary and trailing Gitmoji-inspired Unicode emoji.
 
 **Corrections / mistakes:**
 - The initial branch strategy treated the legacy deployment branch as though it were a stable source branch. Inspecting the branch contents showed that it was generated deployment output, so the topology documentation was corrected.
 - The first template iteration put detailed Conventional Commit guidance in a visible collapsible reference. User feedback correctly moved that guidance into non-rendering comments and favored shorter `Testing` and `Screenshots` sections.
 - The first release-notes iteration assumed manual notes might remain the primary model. Comparing options led to `release-please` as the selected system of record.
 - The simplified template initially used `Summary`; user feedback corrected the visible section name to the clearer workplace-aligned term `Description`.
+- The first title-format draft placed the emoji immediately after the type/scope prefix. User feedback favored a cleaner visual title, and the final compromise keeps the machine-readable prefix while moving the emoji to the end.
 
 **Open questions:**
 - How should the future deployment migration separate source, release, and artifact branches without interrupting the live site?

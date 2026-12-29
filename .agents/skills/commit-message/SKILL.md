@@ -1,12 +1,14 @@
 ---
 name: commit-message
-description: "Inspect repository changes and propose small, logical Conventional Commit + Gitmoji messages in the project's type(scope): <emoji> short imperative summary style without committing automatically."
+description: "Inspect repository changes and propose small, logical Conventional Commit + Gitmoji-inspired messages in the project's type(scope): Short imperative summary ✨ style without committing automatically."
 license: Apache-2.0
 metadata:
   version: "0.1.0"
 ---
 
 # Commit Message
+
+This is a local adaptation: the emoji vocabulary comes from Gitmoji, but the emoji is placed at the end of the subject rather than in Gitmoji's traditional leading position.
 
 Use this skill when the user asks for commit messages, commit grouping, or help preparing a commit.
 
@@ -23,13 +25,13 @@ Use this skill when the user asks for commit messages, commit grouping, or help 
 4. Propose messages in the required format:
 
 ```text
-type(scope): <emoji> short imperative summary
+type(scope): Short imperative summary ✨
 ```
 
 Example:
 
 ```text
-feat(site): ✨ add museum lobby
+feat(site): Add museum lobby ✨
 ```
 
 5. Do not commit unless the user explicitly asks. If asked to commit, use the proposed small groupings unless the user selects a different grouping.
@@ -37,8 +39,9 @@ feat(site): ✨ add museum lobby
 ## Message rules
 
 - Use lowercase `type` and `scope`.
-- Use an actual emoji character after the type and scope.
-- Use the imperative mood: "add", "document", "pin", "correct".
+- Keep the exact `type(scope):` prefix machine-readable so squash-merge subjects remain compatible with `release-please`.
+- Use an actual Unicode emoji at the end of the subject; do not use `:shortcode:` text.
+- Use the imperative mood with an initial capital letter: "Add", "Document", "Pin", "Correct".
 - Keep the subject concise, preferably under 72 characters.
 - Do not end the subject with a period.
 - Use a body for rationale, licensing notes, breaking changes, or verification details when useful.
@@ -66,7 +69,7 @@ Use a narrow scope when possible, such as `site`, `docs`, `skills`, `licensing`,
 For each proposed commit, report:
 
 ```text
-1. type(scope): <emoji> short imperative summary
+1. type(scope): Short imperative summary ✨
    Files: path/one, path/two
    Rationale: why these files belong together
 ```

@@ -64,6 +64,6 @@ Before finishing:
 2. Review the diff for scope, secrets, private data, licensing problems, and accidental changes.
 3. Update `ENGINEERING_JOURNAL.md` with a concise public-safe entry using the journal format.
 4. Add to `DECISIONS.md` only if the session produced a durable architectural, product, licensing, or workflow decision.
-5. Propose small Conventional Commit + Gitmoji commit messages using the format `type(scope): <emoji> short imperative summary`.
+5. Propose small Conventional Commit + Gitmoji-inspired commit messages using the format `type(scope): Short imperative summary ✨`.
 6. Do not commit unless the user explicitly asks.
 7. End with a short summary of changed files, verification results, open questions, and the recommended next session.

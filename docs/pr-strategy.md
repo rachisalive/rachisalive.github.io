@@ -37,9 +37,9 @@ The template should be useful at first glance in rendered Markdown rather than b
 - Use emojis sparingly as visual anchors; they should aid scanning rather than decorate every line.
 - Keep the screenshots section visible and concise because visual evidence is faster to review than prose, while allowing non-visual PRs to delete the section.
 - Adapt a compact emoji guide for PR review comments. Gitmoji is formally a commit-message convention, so review markers are a local severity/triage adaptation rather than a claim about the Gitmoji standard. Keep the guide short enough to scan.
-- Use Conventional Commit + Gitmoji titles so the PR remains compatible with the repository commit convention.
+- Use release-please-compatible Conventional Commit + Gitmoji-inspired titles: `type(scope): Short imperative summary ✨`.
 - Prefer evidence a future CI pipeline cannot infer, such as manual verification steps, risk judgment, rollback notes, and what remains unproven. Do not use checklist boxes merely to restate CI status.
-- Keep release-note impact concise and explicit. With `release-please`, the most important author responsibility is a release-note-ready Conventional Commit + Gitmoji PR title for user-facing changes.
+- Keep release-note impact concise and explicit. With `release-please`, the most important author responsibility is a release-note-ready Conventional Commit + Gitmoji-inspired PR title for user-facing changes.
 
 ## PR size and scope
 
@@ -105,7 +105,7 @@ Speed comes from small scope and fast verification, not from skipping judgment.
 
 - Default to squash merging for focused PRs where the PR is the useful unit of history.
 - Use a merge commit when preserving multiple independently meaningful commits is valuable, such as a bootstrap PR with clearly separated governance, licensing, and scaffold commits.
-- Use a Conventional Commit + Gitmoji PR title regardless of merge method.
+- Use a release-please-compatible PR title regardless of merge method. For squash merges, the final squash commit subject must preserve the exact `type(scope):` prefix.
 - Do not merge with failing verification, unresolved `FAIL` public-safety findings, unresolved objective-review blockers, or unclear rollback risk.
 - Stacked PRs are allowed for dependent milestones. Mark the dependency clearly and merge in order.
 
@@ -115,7 +115,8 @@ The repository uses `release-please` as the release-notes system of record.
 
 - `.github/workflows/release-please.yml` runs on pushes to `dev` and targets release PRs at `dev`.
 - The `simple` manifest strategy maintains `version.txt` and `CHANGELOG.md`, then creates tags and GitHub Releases when a release PR is merged. `release-please-config.json` uses a bootstrap SHA so legacy non-Conventional Commit history is not treated as release-note input.
-- Conventional Commit subjects are the machine-readable input. Write PR titles as if they may become release notes, especially for `feat` and `fix` work.
+- Conventional Commit subjects are the machine-readable input. Write PR titles as if they may become release notes, especially for `feat` and `fix` work. The repository squash-merge setting starts with the PR title, but the final merged commit subject is what `release-please` parses.
+- Squash-merge commit details remain useful context, but individual branch-commit subjects in the body do not become independent changelog entries. Treat one focused PR as one release-note unit.
 - Use accurate types for internal work so documentation, chores, tests, and CI changes do not masquerade as user-facing changes.
 - A release PR is the deliberate human review gate. Do not auto-merge release PRs.
 - The action is pinned to a specific commit. Update it through a separate dependency-update PR after reviewing release notes and migration guidance.

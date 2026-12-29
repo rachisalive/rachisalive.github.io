@@ -95,3 +95,11 @@ This file is not a session journal. Record only decisions expected to matter acr
 **Context:** The project already uses Conventional Commit + Gitmoji subjects. `release-please` provides more structure than manual release notes while preserving a human review gate, and it is a better fit for this solo static-site project than fully automatic publishing.
 
 **Consequences:** User-facing PR titles should be release-note ready, especially `feat` and `fix` PRs. Internal documentation, chore, and governance PRs should use accurate types so generated release notes remain meaningful. The workflow is pinned to a specific `release-please-action` commit and uses the default GitHub token unless future CI requirements justify a dedicated GitHub App or token. The setup should be reevaluated after the deployment branch architecture is migrated.
+
+## 2026-12-28 — D0011: Use release-please-compatible titles with trailing intent emoji
+
+**Decision:** Use `type(scope): Short imperative summary ✨` for commit subjects and pull request titles. Keep `type` and `scope` lowercase, use an imperative summary with an initial capital letter, and place one actual Unicode emoji at the end. Preserve the exact `type(scope):` prefix because squash-merged PR titles become commit subjects that `release-please` parses.
+
+**Context:** A visually simpler pipe-separated title format would not parse as a Conventional Commit and could cause changes to disappear silently from generated release notes. Moving the emoji to the end provides a cleaner title style while preserving release automation. This is a local adaptation that uses Gitmoji emoji meanings but not Gitmoji's traditional leading placement.
+
+**Consequences:** Historical commits do not need to be rewritten. Future PR titles and squash-merge commit subjects must retain the machine-readable prefix. Use Unicode emoji consistently rather than shortcode text such as `:sparkles:` so subjects do not depend on platform-specific shortcode rendering. Branch-commit details in a squash body remain useful context but do not become independent changelog entries.
