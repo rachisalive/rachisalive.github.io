@@ -186,6 +186,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - Updated `angular.json` so the legacy Angular deployment configuration targets `main`.
 - Updated governance, decisions, and journal language to use inclusive terminology. Added D0009 and D0010.
 - Updated the Angular CLI documentation link to use that project's current default branch name.
+- Ran a `release-please` v17.13.1 dry run against the remote strategy branch; it recognized the bootstrap SHA and correctly opened zero release PRs because no user-facing `feat`/`fix` commits exist yet.
 
 **Findings:**
 - The legacy branch previously treated as stable was not a normal source branch. It contained generated GitHub Pages deployment output, while `dev` contained the actual source tree.
