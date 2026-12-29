@@ -76,13 +76,18 @@ jobs:
           SHA: ${{ github.event.pull_request.head.sha }}
           URL: ${{ steps.preview.outputs.preview-url }}
         run: |
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          commit="[\`${SHA:0:7}\`]($repo/commit/$SHA)"
+          log="[Build log]($repo/actions/runs/$GITHUB_RUN_ID)"
           if [ "$ACTION" = deploy ]; then
-            printf '### 🚀 Preview ready\n\n<a href="%s"><kbd><br>&nbsp;&nbsp;<b>Open preview</b>&nbsp;↗&nbsp;&nbsp;<br><br></kbd></a>\n\n<sub>Commit [`%s`](%s) · %s · [Build log](%s)</sub>\n' \
-              "$URL" "${SHA:0:7}" "$REPO_URL/commit/$SHA" "$(date -u '+%b %-d, %H:%M UTC')" "$REPO_URL/actions/runs/$GITHUB_RUN_ID" > comment.md
+            printf '%s\n' \
+              "## 🚀 [Open preview ↗]($URL)" '' \
+              "$commit &nbsp;·&nbsp; $(TZ=America/New_York date '+%b %-d, %-I:%M %p ET') &nbsp;·&nbsp; $log" '' \
+              '<sub>Updates with every push to this PR.</sub>' > comment.md
           else
             reason='This PR no longer changes the site.'
-            if [ "$EVENT" = closed ]; then reason='This PR was closed.'; fi
-            if [ "$MERGED" = true ]; then reason='This PR was merged 🎉'; fi
-            printf '### 🧹 Preview removed\n\n%s\n' "$reason" > comment.md
+            if [ "$EVENT" = closed ]; then reason='PR closed without merging.'; fi
+            if [ "$MERGED" = true ]; then reason='PR merged. 🎉'; fi
+            printf '%s\n' '### 🧹 Preview removed' '' "$reason &nbsp;·&nbsp; $log" > comment.md
           fi
           gh pr comment "$PR" --body-file comment.md --edit-last --create-if-none
