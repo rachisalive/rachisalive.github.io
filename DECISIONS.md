@@ -66,7 +66,7 @@ This file is not a session journal. Record only decisions expected to matter acr
 
 ## 2026-12-28 — D0007: Name branches with Conventional Commit type and scope vocabulary
 
-**Decision:** Use `type/scope/short-kebab-summary` for branch names, or `type/short-kebab-summary` when no meaningful scope exists. Branch types should use the same vocabulary as commit types. Long-lived branches such as `main`, `master`, and `dev` are exempt.
+**Decision:** Use `type/scope/short-kebab-summary` for branch names, or `type/short-kebab-summary` when no meaningful scope exists. Branch types should use the same vocabulary as commit types. Long-lived branches such as `main` and `dev` are exempt.
 
 **Context:** Conventional Commits standardizes commit messages, not branch names. Adapting the same type/scope vocabulary keeps branch intent visible and consistent with the repository's small-commit workflow without introducing a conflicting branching taxonomy.
 
@@ -74,8 +74,24 @@ This file is not a session journal. Record only decisions expected to matter acr
 
 ## 2026-12-28 — D0008: Use lightweight PR gates for solo development
 
-**Decision:** Use `dev` as the integration branch for next-generation work and `master` as the stable/default branch for the established site. Create type/scope milestone branches from `dev`, open PRs into `dev`, use the pull request template, and run the `objective-pr-review` skill before merging non-trivial work. Promote `dev` toward `master` only through deliberate release decisions.
+**Decision:** Use `dev` as the integration/source branch for next-generation work. Create type/scope milestone branches from `dev`, open PRs into `dev`, use the pull request template, and run the `objective-pr-review` skill before merging non-trivial work. Branch topology and release/deployment promotion are refined by D0009.
 
 **Context:** The repository is primarily maintained by one developer. PRs are useful as review boundaries even without a separate human approver. A lightweight solo PR process can counter confirmation, novelty, sunk-cost, speed, ownership, automation, and complexity biases while preserving fast iteration.
 
 **Consequences:** The detailed strategy lives in `docs/pr-strategy.md`, the merge checklist lives in `.github/pull_request_template.md`, and the evidence-based review workflow lives in `.agents/skills/objective-pr-review/SKILL.md`. Direct commits to `dev` should be rare. Squash merging is the default for focused PRs, while merge commits may be used when preserving independently meaningful commits is valuable.
+
+## 2026-12-28 — D0009: Rename the legacy deployment branch and use inclusive language
+
+**Decision:** Rename the legacy GitHub Pages deployment-artifact branch to `main`, but do not treat `main` as the stable source of truth while it contains generated deployment output rather than source. Use inclusive, precise language in new project documentation and code, including `allowlist` and `denylist` when list semantics are needed. Literal third-party URLs, API names, or legacy configuration keys may remain in frozen legacy files only when changing them would break compatibility.
+
+**Context:** The repository owner prefers ethical terminology. Investigation also revealed that the legacy branch previously used for GitHub Pages was not a normal stable source branch: it contains generated deployment output, while `dev` contains source. Renaming it improves terminology but does not solve the underlying deployment-architecture mismatch.
+
+**Consequences:** `dev` remains the source integration branch for next-generation work. `main` is a transitional deployment-artifact branch and should not receive source-work PRs. `angular.json` targets `main` for legacy GitHub Pages deployment consistency. A future deployment milestone must separate source, release, and deployment responsibilities before the repository default branch and PR-template behavior can be considered coherent.
+
+## 2026-12-28 — D0010: Use release-please for release notes
+
+**Decision:** Adopt `release-please` with the `simple` manifest release strategy, targeting `dev`, to maintain release PRs, `CHANGELOG.md`, `version.txt`, tags, and GitHub Releases from Conventional Commit subjects. Use a bootstrap SHA so legacy non-Conventional Commit history is not treated as release-note input. Treat release PR review and merge as the deliberate release decision.
+
+**Context:** The project already uses Conventional Commit + Gitmoji subjects. `release-please` provides more structure than manual release notes while preserving a human review gate, and it is a better fit for this solo static-site project than fully automatic publishing.
+
+**Consequences:** User-facing PR titles should be release-note ready, especially `feat` and `fix` PRs. Internal documentation, chore, and governance PRs should use accurate types so generated release notes remain meaningful. The workflow is pinned to a specific `release-please-action` commit and uses the default GitHub token unless future CI requirements justify a dedicated GitHub App or token. The setup should be reevaluated after the deployment branch architecture is migrated.

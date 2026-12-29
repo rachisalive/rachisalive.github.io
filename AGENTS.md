@@ -104,18 +104,27 @@ Rules:
 - Prefer a concise imperative or outcome-oriented summary, normally under 60 characters total.
 - Keep one milestone or tightly related concern per branch.
 - Choose the type from the branch's primary purpose; do not use `hotfix` as a branch type. Use `fix/...` even for urgent fixes.
-- Long-lived branches such as `main`, `master`, and `dev` are exempt.
+- Long-lived branches such as `main` and `dev` are exempt.
 - Do not include secrets, private paths, unnecessary personal data, employer-confidential information, or confidential client/project names in branch names.
 - Branch names complement but do not replace properly formatted commit messages.
+
+## Inclusive language
+
+- Use `main` and `dev` branch names and neutral terms such as stable, default, primary, release, or deployment-artifact branch.
+- Use precise alternatives such as `allowlist` and `denylist` when list semantics are needed.
+- Do not introduce outdated exclusionary metaphors in new code, documentation, branch names, comments, commit messages, or review language.
+- Literal third-party URLs, API names, or legacy configuration keys may remain in frozen legacy files when changing them would break compatibility; do not propagate them into new work.
 
 ## Pull request workflow
 
 Use pull requests as lightweight review gates even though this is currently a solo-developed project. The PR is a quality boundary, not a permission mechanism.
 
-- Treat `master` as the stable/default branch for the established site unless a future durable decision says otherwise.
-- Treat `dev` as the integration branch for next-generation work.
+- Treat `dev` as the integration/source branch for next-generation work.
+- Treat `main` as the legacy GitHub Pages deployment-artifact branch, not the stable source of truth, until deployment migration is designed.
 - Create milestone branches from `dev` using the branch naming convention.
-- Open milestone PRs into `dev`; promote `dev` toward `master` only through a deliberate release decision.
+- Open milestone PRs into `dev`; do not open source-work PRs into `main` while it remains a deployment-artifact branch.
+- Treat release/deployment promotion as a separate deliberate decision.
+- Use `release-please` release PRs as the release-notes review gate; do not auto-merge them.
 - Follow `docs/pr-strategy.md` and use `.github/pull_request_template.md`.
 - Keep PRs small, coherent, and reviewable in one sitting.
 - Run the `objective-pr-review` skill in a fresh session or separate agent context before merging non-trivial work.

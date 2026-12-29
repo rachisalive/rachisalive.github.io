@@ -4,12 +4,12 @@ This strategy is for a repository maintained primarily by one developer. Its pur
 
 ## Branch topology
 
-- `master` is the stable/default branch for the established site. Do not rename or repurpose it without a separate durable decision.
-- `dev` is the integration branch for next-generation work.
+- `dev` is the integration/source branch for next-generation work.
+- `main` is currently the legacy GitHub Pages deployment-artifact branch. It is not the stable source of truth and should not receive source-work PRs while it contains generated deployment output.
 - Milestone branches use the repository branch convention: `type/scope/short-kebab-summary`.
 - Create milestone branches from the current `dev` unless a deliberate stacked-PR dependency requires otherwise.
 - Open milestone PRs into `dev`.
-- Promote `dev` toward `master` only through a deliberate release decision, not as an automatic consequence of every merge.
+- Treat release/deployment promotion as a separate deliberate decision; do not assume every merge to `dev` is releasable or deployable.
 
 ## Default milestone workflow
 
@@ -23,7 +23,7 @@ This strategy is for a repository maintained primarily by one developer. Its pur
 8. Merge only after required checks, public-safety review, and objective review are complete.
 9. Delete the milestone branch after merging unless it is needed for a stacked follow-up.
 
-GitHub automatically applies pull request templates only when they exist on the repository default branch. Until `.github/pull_request_template.md` reaches `master`, copy the template manually into PR descriptions when opening PRs into `dev`.
+GitHub automatically applies pull request templates only when they exist on the repository default branch. Because the current default branch is the legacy deployment-artifact branch rather than the `dev` source branch, copy the template manually into PR descriptions until the branch/deployment architecture is migrated.
 
 Direct commits to `dev` should be rare. Prefer PRs even as a solo developer because the PR is the review boundary, not a permission mechanism.
 
@@ -31,15 +31,15 @@ Direct commits to `dev` should be rare. Prefer PRs even as a solo developer beca
 
 The template should be useful at first glance in rendered Markdown rather than becoming a wall of instructions.
 
-- Keep the visible sections focused on description, type/scope, verification, risk/rollback, release notes, non-goals, and the core review checklist.
-- Put instructions in HTML comments when they should disappear after the author fills in the template.
-- Use collapsible sections for reference material, optional evidence, implementation notes, and extended checklists.
+- Keep the visible sections focused on summary, testing/review evidence, risk/rollback, release notes, screenshots, and concise notes.
+- Put author guidance, including the Conventional Commit + Gitmoji title reference, in HTML comments when it should disappear after the author fills in the template.
+- Use collapsible sections sparingly for optional depth, such as mindful review prompts, rather than for information every reviewer needs.
 - Use emojis sparingly as visual anchors; they should aid scanning rather than decorate every line.
-- Keep screenshots or recordings visible in the template because visual evidence is faster to review than prose, while allowing non-visual PRs to delete the section.
-- Adapt a compact emoji guide for PR review comments. Gitmoji is formally a commit-message convention, so review markers are a local severity/triage adaptation rather than a claim about the Gitmoji standard.
+- Keep the screenshots section visible and concise because visual evidence is faster to review than prose, while allowing non-visual PRs to delete the section.
+- Adapt a compact emoji guide for PR review comments. Gitmoji is formally a commit-message convention, so review markers are a local severity/triage adaptation rather than a claim about the Gitmoji standard. Keep the guide short enough to scan.
 - Use Conventional Commit + Gitmoji titles so the PR remains compatible with the repository commit convention.
 - Prefer evidence a future CI pipeline cannot infer, such as manual verification steps, risk judgment, rollback notes, and what remains unproven. Do not use checklist boxes merely to restate CI status.
-- Keep release notes manual and concise unless or until release automation is added.
+- Keep release-note impact concise and explicit. With `release-please`, the most important author responsibility is a release-note-ready Conventional Commit + Gitmoji PR title for user-facing changes.
 
 ## PR size and scope
 
@@ -108,6 +108,18 @@ Speed comes from small scope and fast verification, not from skipping judgment.
 - Use a Conventional Commit + Gitmoji PR title regardless of merge method.
 - Do not merge with failing verification, unresolved `FAIL` public-safety findings, unresolved objective-review blockers, or unclear rollback risk.
 - Stacked PRs are allowed for dependent milestones. Mark the dependency clearly and merge in order.
+
+## Release notes with release-please
+
+The repository uses `release-please` as the release-notes system of record.
+
+- `.github/workflows/release-please.yml` runs on pushes to `dev` and targets release PRs at `dev`.
+- The `simple` manifest strategy maintains `version.txt` and `CHANGELOG.md`, then creates tags and GitHub Releases when a release PR is merged. `release-please-config.json` uses a bootstrap SHA so legacy non-Conventional Commit history is not treated as release-note input.
+- Conventional Commit subjects are the machine-readable input. Write PR titles as if they may become release notes, especially for `feat` and `fix` work.
+- Use accurate types for internal work so documentation, chores, tests, and CI changes do not masquerade as user-facing changes.
+- A release PR is the deliberate human review gate. Do not auto-merge release PRs.
+- The action is pinned to a specific commit. Update it through a separate dependency-update PR after reviewing release notes and migration guidance.
+- The workflow currently uses the default GitHub token. If future checks or release-triggered workflows fail to run because of token limitations, consider a dedicated GitHub App or token as a separate security-reviewed decision.
 
 ## Mindful engineering checklist
 
