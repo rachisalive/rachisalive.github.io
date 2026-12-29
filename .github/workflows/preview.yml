@@ -2,41 +2,58 @@ name: preview
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, closed]
-    paths:
-      - site/**
-      - .github/workflows/preview.yml
+    types: [opened, reopened, synchronize, edited, closed]
 
 permissions:
   contents: write
   deployments: read
   pull-requests: write
 
-concurrency: preview-${{ github.event.number }}
-
 jobs:
   preview:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.changes.base)
+    concurrency: preview-${{ github.event.number }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event.action }}
+          PR: ${{ github.event.number }}
+        run: |
+          action=none
+          if [ "$EVENT" != closed ]; then
+            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[] | .filename, .previous_filename // empty')
+            if grep -Eq '^(site/|\.github/workflows/preview\.yml$)' <<<"$files"; then action=deploy; fi
+          fi
+          if [ "$action" = none ]; then
+            published=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/gh-pages?recursive=1" --jq '.tree[].path')
+            if grep -qx "preview/pr-$PR" <<<"$published"; then action=remove; fi
+          fi
+          echo "action=$action" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.plan.outputs.action != 'none'
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: github.event.action != 'closed'
+        if: steps.plan.outputs.action == 'deploy'
         with:
           node-version-file: site/.nvmrc
           cache: npm
           cache-dependency-path: site/package-lock.json
       - name: Build preview
-        if: github.event.action != 'closed'
+        if: steps.plan.outputs.action == 'deploy'
         working-directory: site
         run: |
           npm ci
           npm run build -- --base "/preview/pr-${{ github.event.number }}/"
       - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        if: steps.plan.outputs.action != 'none'
         with:
+          action: ${{ steps.plan.outputs.action }}
           source-dir: site/dist
           preview-branch: gh-pages
           umbrella-dir: preview

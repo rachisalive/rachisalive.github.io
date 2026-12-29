@@ -242,6 +242,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - Added `preview.yml` for PR previews and `deploy.yml` for production, with actions pinned to commits.
 - Made favicon URLs respect the Astro base path and excluded `/preview/` from crawlers.
 - Added D0012.
+- Fixed a review finding: previews are now removed when a PR stops changing `site/`, including after a base-branch change.
 
 **Findings:**
 - GitHub Pages supports one custom domain per repository, so previews use a path instead of a subdomain.
