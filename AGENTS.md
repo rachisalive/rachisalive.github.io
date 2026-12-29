@@ -106,13 +106,13 @@ Rules:
 - Prefer a concise imperative or outcome-oriented summary, normally under 60 characters total.
 - Keep one milestone or tightly related concern per branch.
 - Choose the type from the branch's primary purpose; do not use `hotfix` as a branch type. Use `fix/...` even for urgent fixes.
-- Long-lived branches such as `main` and `dev` are exempt.
+- The long-lived `main`, `gh-pages`, and `legacy-site` branches are exempt.
 - Do not include secrets, private paths, unnecessary personal data, employer-confidential information, or confidential client/project names in branch names.
 - Branch names complement but do not replace properly formatted commit messages.
 
 ## Inclusive language
 
-- Use `main` and `dev` branch names and neutral terms such as stable, default, primary, release, or deployment-artifact branch.
+- Use `main` for the primary branch and neutral terms such as stable, default, primary, release, or deployment-artifact branch.
 - Use precise alternatives such as `allowlist` and `denylist` when list semantics are needed.
 - Do not introduce outdated exclusionary metaphors in new code, documentation, branch names, comments, commit messages, or review language.
 - Literal third-party URLs, API names, or legacy configuration keys may remain in frozen legacy files when changing them would break compatibility; do not propagate them into new work.
@@ -121,16 +121,17 @@ Rules:
 
 Use pull requests as lightweight review gates even though this is currently a solo-developed project. The PR is a quality boundary, not a permission mechanism.
 
-- Treat `dev` as the integration/source branch for next-generation work.
-- Treat `main` as the legacy GitHub Pages deployment-artifact branch, not the stable source of truth, until deployment migration is designed.
-- Create milestone branches from `dev` using the branch naming convention.
-- Open milestone PRs into `dev`; do not open source-work PRs into `main` while it remains a deployment-artifact branch.
-- Treat release/deployment promotion as a separate deliberate decision.
+- Treat `main` as the source of truth and production branch. Merging `site/` changes to it deploys them.
+- Treat `legacy-site` as a frozen archive of the old generated site.
+- Never edit `gh-pages` by hand. GitHub Actions writes production to its root and PR previews to `preview/pr-<number>/`.
+- Build internal links and asset URLs in `site/` from `import.meta.env.BASE_URL` so they work inside PR previews.
+- Create short-lived milestone branches from `main` using the branch naming convention.
+- Open milestone PRs into `main` and squash merge them.
 - Use `release-please` release PRs as the release-notes review gate; do not auto-merge them.
 - Follow `docs/pr-strategy.md` and use `.github/pull_request_template.md`.
 - Keep PRs small, coherent, and reviewable in one sitting.
 - Run the `objective-pr-review` skill in a fresh session or separate agent context before merging non-trivial work.
-- Direct commits to `dev` should be rare; prefer a PR even for solo work.
+- Direct commits to `main` should be rare; prefer a PR even for solo work.
 - Do not merge with failing verification, unresolved public-safety findings, unresolved objective-review blockers, or unclear rollback risk.
 
 ## TypeScript and file style

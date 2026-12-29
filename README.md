@@ -22,9 +22,9 @@ Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.
 
 Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
 
-## Deployment to GH-Pages via Angular CLI
+## Deployment
 
-Run `ng deploy --message="Insert deployment description here" --cname=rachelodumu.com` & the rest is magic ✨
+The site deploys through GitHub Actions when `site/` changes merge to `main`.
 
 ## Further help
 

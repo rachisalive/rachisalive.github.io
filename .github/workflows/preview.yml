@@ -1,0 +1,94 @@
+name: preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+  # Runs even when the PR has conflicts. Has write access, so never check out PR code for this event.
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  contents: write
+  deployments: read
+  pull-requests: write
+
+jobs:
+  preview:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.changes.base)
+    concurrency: preview-${{ github.event.number }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event.action }}
+          PR: ${{ github.event.number }}
+        run: |
+          action=none
+          if [ "$EVENT" != closed ]; then
+            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[] | .filename, .previous_filename // empty')
+            if grep -Eq '^(site/|\.github/workflows/preview\.yml$)' <<<"$files"; then action=deploy; fi
+          fi
+          if [ "$action" = none ]; then
+            published=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/gh-pages?recursive=1" --jq '.tree[].path')
+            if grep -q "^preview/pr-$PR/[^.]" <<<"$published"; then action=remove; fi
+          fi
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.plan.outputs.action != 'none'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.plan.outputs.action == 'deploy'
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build preview
+        if: steps.plan.outputs.action == 'deploy'
+        working-directory: site
+        run: |
+          npm ci
+          npm run build -- --base "/preview/pr-${{ github.event.number }}/"
+      - id: preview
+        uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        if: steps.plan.outputs.action != 'none'
+        with:
+          action: ${{ steps.plan.outputs.action }}
+          source-dir: site/dist
+          preview-branch: gh-pages
+          umbrella-dir: preview
+          comment: false
+          wait-for-pages-deployment: true
+      - name: Comment on PR
+        if: steps.plan.outputs.action != 'none'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BUTTON: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.workflow_sha }}/.github/assets/open-preview.svg
+          ACTION: ${{ steps.plan.outputs.action }}
+          EVENT: ${{ github.event.action }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          PR: ${{ github.event.number }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          URL: ${{ steps.preview.outputs.preview-url }}
+        run: |
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          commit="[\`${SHA:0:7}\`]($repo/commit/$SHA)"
+          log="[Build log]($repo/actions/runs/$GITHUB_RUN_ID)"
+          updated="<relative-time datetime=\"$(date -u +%FT%TZ)\">$(date -u '+%b %-d, %-I:%M %p UTC')</relative-time>"
+          if [ "$ACTION" = deploy ]; then
+            printf '%s\n' \
+              "<a href=\"$URL\"><img src=\"$BUTTON\" alt=\"Open preview\" height=\"40\"></a>" '' \
+              "<sub>$commit &nbsp;·&nbsp; $updated &nbsp;·&nbsp; $log</sub>" > comment.md
+          else
+            reason='This PR no longer changes the site.'
+            if [ "$EVENT" = closed ]; then reason='PR closed without merging.'; fi
+            if [ "$MERGED" = true ]; then reason='PR merged. 🎉'; fi
+            printf '%s\n' '**🧹 Preview removed**' '' "<sub>$reason &nbsp;·&nbsp; $log</sub>" > comment.md
+          fi
+          gh pr comment "$PR" --body-file comment.md --edit-last --create-if-none
