@@ -286,8 +286,7 @@ This file records concise, durable session summaries. It is not a transcript and
 **Decisions:**
 - Added D0013: build a personal museum with plain navigation.
 - Added D0014: keep content static and make 3D an enhancement.
-- Approved the homepage intro: "Hiya, I'm Rachel Odumu. I'm a principal software engineer at Capital One, where I build internal tools for marketing and messaging. I've worked across full-stack and Android, but I'm happiest making interfaces that feel fresh, thoughtful and fun to use."
-- Approved the homepage links: `rachelodumu@gmail.com` for now, `linkedin.com/in/rachelodumu`, and `github.com/rachisalive`.
+- Approved a homepage intro and contact links. Both were revised in the homepage session, and the current versions are in `site/src/pages/index.astro`.
 - Moved 3D scene building to a later session. The order before it is homepage, first real content, content structure, then visual direction.
 
 **Corrections / mistakes:**
@@ -303,3 +302,31 @@ This file records concise, durable session summaries. It is not a transcript and
 
 **Next-session resume prompt:**
 > Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md` (especially D0013 and D0014). Replace the Astro placeholder in `site/` with a simple, fast homepage containing the approved intro and links from this entry. Do not add 3D, a resume, or empty sections.
+
+---
+
+## 2026-12-29 — Homepage
+
+**Goal:** Replace the Astro placeholder with a simple, static homepage.
+
+**Completed work:**
+- Built `site/src/pages/index.astro` with the intro, LinkedIn and GitHub links, a title, description, canonical URL, and social sharing text.
+- Set `site` in `site/astro.config.mjs` so previews also point their canonical URL at production.
+- Revised the approved intro with the owner. The final wording is in the page source.
+- Left the email link off for now at the owner's request, and added LinkedIn and GitHub brand icons to the other links. The inline SVGs are from Font Awesome Free 6.7.2 (CC BY 4.0) and keep their attribution comments.
+- Kept the styling to a system font, a centered column, olive links, and a white or black background that follows the system setting.
+- Passed `npm run build`. Checked widths from 280 to 1440 px, phone landscape, dark mode, and doubled text size in headless Chrome, with no horizontal overflow and no scripts on the page. Link contrast is at least 7:1.
+
+**Findings:**
+- The owner's first font choice, Optimist, is Capital One's custom typeface with no public license found.
+- The unused `@astrojs/vue` integration still writes a client bundle to `dist/`. The page does not load it.
+
+**Corrections / mistakes:**
+- A second draft added a web font, an off-white background, a door drawing, and a casual sign-off. The owner rejected them, and found the sign-off unprofessional, so the page returned to the simpler first draft.
+
+**Open questions:**
+- Should the Vue integration be removed until a component needs it?
+- Which image, if any, should appear in social sharing cards?
+
+**Next-session resume prompt:**
+> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md` (especially D0013 and D0014). The next step after the homepage is the first real content. Agree on what it is before building.
