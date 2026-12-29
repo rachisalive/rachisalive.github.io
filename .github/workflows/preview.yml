@@ -72,21 +72,17 @@ jobs:
           EVENT: ${{ github.event.action }}
           MERGED: ${{ github.event.pull_request.merged }}
           PR: ${{ github.event.number }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
           SHA: ${{ github.event.pull_request.head.sha }}
           URL: ${{ steps.preview.outputs.preview-url }}
         run: |
           if [ "$ACTION" = deploy ]; then
-            printf '%s\n' \
-              '### 🚀 Preview ready' '' \
-              "**[Open the preview]($URL)**" '' \
-              '| | |' '| --- | --- |' \
-              "| 📝 Commit | $SHA |" \
-              "| 🕒 Updated | $(date -u '+%Y-%m-%d %H:%M UTC') |" '' \
-              '_Updates on every push. Removed when this PR closes or no longer changes the site._' > comment.md
+            printf '### 🚀 Preview ready\n\n<a href="%s"><kbd><br>&nbsp;&nbsp;<b>Open preview</b>&nbsp;↗&nbsp;&nbsp;<br><br></kbd></a>\n\n<sub>Commit [`%s`](%s) · %s · [Build log](%s)</sub>\n' \
+              "$URL" "${SHA:0:7}" "$REPO_URL/commit/$SHA" "$(date -u '+%b %-d, %H:%M UTC')" "$REPO_URL/actions/runs/$GITHUB_RUN_ID" > comment.md
           else
-            reason='this PR no longer changes the site'
-            if [ "$EVENT" = closed ]; then reason='this PR was closed'; fi
-            if [ "$MERGED" = true ]; then reason='this PR was merged 🎉'; fi
-            printf '%s\n' '### 🧹 Preview removed' '' "The preview was removed because $reason." > comment.md
+            reason='This PR no longer changes the site.'
+            if [ "$EVENT" = closed ]; then reason='This PR was closed.'; fi
+            if [ "$MERGED" = true ]; then reason='This PR was merged 🎉'; fi
+            printf '### 🧹 Preview removed\n\n%s\n' "$reason" > comment.md
           fi
           gh pr comment "$PR" --body-file comment.md --edit-last --create-if-none
