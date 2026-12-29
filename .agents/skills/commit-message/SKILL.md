@@ -1,6 +1,6 @@
 ---
 name: commit-message
-description: "Inspect repository changes and propose small, logical Conventional Commit + Gitmoji-inspired messages in the project's type(scope): Short imperative summary ✨ style without committing automatically."
+description: "Inspect repository changes and propose small, logical Conventional Commit + Gitmoji-inspired messages in the project's type(scope): short imperative summary ✨ style without committing automatically."
 license: Apache-2.0
 metadata:
   version: "0.1.0"
@@ -25,13 +25,13 @@ Use this skill when the user asks for commit messages, commit grouping, or help 
 4. Propose messages in the required format:
 
 ```text
-type(scope): Short imperative summary ✨
+type(scope): short imperative summary ✨
 ```
 
 Example:
 
 ```text
-feat(site): Add museum lobby ✨
+feat(site): add museum lobby ✨
 ```
 
 5. Do not commit unless the user explicitly asks. If asked to commit, use the proposed small groupings unless the user selects a different grouping.
@@ -41,7 +41,7 @@ feat(site): Add museum lobby ✨
 - Use lowercase `type` and `scope`.
 - Keep the exact `type(scope):` prefix machine-readable so squash-merge subjects remain compatible with `release-please`.
 - Use an actual Unicode emoji at the end of the subject; do not use `:shortcode:` text.
-- Use the imperative mood with an initial capital letter: "Add", "Document", "Pin", "Correct".
+- Use the imperative mood in lowercase: "add", "document", "pin", "correct".
 - Keep the subject concise, preferably under 72 characters.
 - Do not end the subject with a period.
 - Use a body for rationale, licensing notes, breaking changes, or verification details when useful.
@@ -69,7 +69,7 @@ Use a narrow scope when possible, such as `site`, `docs`, `skills`, `licensing`,
 For each proposed commit, report:
 
 ```text
-1. type(scope): Short imperative summary ✨
+1. type(scope): short imperative summary ✨
    Files: path/one, path/two
    Rationale: why these files belong together
 ```

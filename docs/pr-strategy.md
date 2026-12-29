@@ -37,7 +37,7 @@ The template should be useful at first glance in rendered Markdown rather than b
 - Use emojis sparingly as visual anchors; they should aid scanning rather than decorate every line.
 - Keep the screenshots section visible and concise because visual evidence is faster to review than prose, while allowing non-visual PRs to delete the section.
 - Adapt a compact emoji guide for PR review comments. Gitmoji is formally a commit-message convention, so review markers are a local severity/triage adaptation rather than a claim about the Gitmoji standard. Keep the guide short enough to scan.
-- Use release-please-compatible Conventional Commit + Gitmoji-inspired titles: `type(scope): Short imperative summary ✨`.
+- Use release-please-compatible Conventional Commit + Gitmoji-inspired titles: `type(scope): short imperative summary ✨`.
 - Prefer evidence a future CI pipeline cannot infer, such as manual verification steps, risk judgment, rollback notes, and what remains unproven. Do not use checklist boxes merely to restate CI status.
 - Keep release-note impact concise and explicit. With `release-please`, the most important author responsibility is a release-note-ready Conventional Commit + Gitmoji-inspired PR title for user-facing changes.
 

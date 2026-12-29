@@ -188,7 +188,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - Updated the Angular CLI documentation link to use that project's current default branch name.
 - Ran a `release-please` v17.13.1 dry run against the remote strategy branch; it recognized the bootstrap SHA and correctly opened zero release PRs because no user-facing `feat`/`fix` commits exist yet.
 - Renamed the visible PR template section from `Summary` to `Description`.
-- Standardized commit subjects and PR titles as `type(scope): Short imperative summary ✨` so titles are cleaner while remaining compatible with squash merging and `release-please`.
+- Standardized commit subjects and PR titles as `type(scope): short imperative summary ✨` so titles are cleaner while remaining compatible with squash merging and `release-please`.
 
 **Findings:**
 - The legacy branch previously treated as stable was not a normal source branch. It contained generated GitHub Pages deployment output, while `dev` contained the actual source tree.
@@ -213,6 +213,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - The first release-notes iteration assumed manual notes might remain the primary model. Comparing options led to `release-please` as the selected system of record.
 - The simplified template initially used `Summary`; user feedback corrected the visible section name to the clearer workplace-aligned term `Description`.
 - The first title-format draft placed the emoji immediately after the type/scope prefix. User feedback favored a cleaner visual title, and the final compromise keeps the machine-readable prefix while moving the emoji to the end.
+- The first trailing-emoji draft capitalized the summary like a title. User feedback corrected the project convention back to an all-lowercase imperative summary.
 
 **Open questions:**
 - How should the future deployment migration separate source, release, and artifact branches without interrupting the live site?

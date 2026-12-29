@@ -40,20 +40,20 @@ Do not use the root Angular `package.json` scripts for Astro work.
 Use small, logical Conventional Commits with a Gitmoji-inspired intent emoji in the subject:
 
 ```text
-type(scope): Short imperative summary ✨
+type(scope): short imperative summary ✨
 ```
 
 Example:
 
 ```text
-feat(site): Add museum lobby ✨
+feat(site): add museum lobby ✨
 ```
 
 Rules:
 
 - Use lowercase types and scopes.
 - Keep the exact `type(scope):` prefix machine-readable so squash-merge subjects remain compatible with `release-please`.
-- Use an imperative summary with an initial capital letter.
+- Use an all-lowercase imperative summary.
 - Put one actual Unicode emoji at the end of the subject; do not use `:shortcode:` text.
 - Keep the subject concise, preferably under 72 characters including the emoji.
 - Put context, rationale, and licensing notes in the commit body when needed.

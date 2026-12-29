@@ -98,7 +98,7 @@ This file is not a session journal. Record only decisions expected to matter acr
 
 ## 2026-12-28 — D0011: Use release-please-compatible titles with trailing intent emoji
 
-**Decision:** Use `type(scope): Short imperative summary ✨` for commit subjects and pull request titles. Keep `type` and `scope` lowercase, use an imperative summary with an initial capital letter, and place one actual Unicode emoji at the end. Preserve the exact `type(scope):` prefix because squash-merged PR titles become commit subjects that `release-please` parses.
+**Decision:** Use `type(scope): short imperative summary ✨` for commit subjects and pull request titles. Keep `type` and `scope` lowercase, use an all-lowercase imperative summary, and place one actual Unicode emoji at the end. Preserve the exact `type(scope):` prefix because squash-merged PR titles become commit subjects that `release-please` parses.
 
 **Context:** A visually simpler pipe-separated title format would not parse as a Conventional Commit and could cause changes to disappear silently from generated release notes. Moving the emoji to the end provides a cleaner title style while preserving release automation. This is a local adaptation that uses Gitmoji emoji meanings but not Gitmoji's traditional leading placement.
 
