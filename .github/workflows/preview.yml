@@ -68,6 +68,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          BUTTON: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.workflow_sha }}/.github/assets/open-preview.svg
           ACTION: ${{ steps.plan.outputs.action }}
           EVENT: ${{ github.event.action }}
           MERGED: ${{ github.event.pull_request.merged }}
@@ -79,15 +80,15 @@ jobs:
           repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           commit="[\`${SHA:0:7}\`]($repo/commit/$SHA)"
           log="[Build log]($repo/actions/runs/$GITHUB_RUN_ID)"
+          updated="<relative-time datetime=\"$(date -u +%FT%TZ)\">$(date -u '+%b %-d, %-I:%M %p UTC')</relative-time>"
           if [ "$ACTION" = deploy ]; then
             printf '%s\n' \
-              "## 🚀 [Open preview ↗]($URL)" '' \
-              "$commit &nbsp;·&nbsp; $(TZ=America/New_York date '+%b %-d, %-I:%M %p ET') &nbsp;·&nbsp; $log" '' \
-              '<sub>Updates with every push to this PR.</sub>' > comment.md
+              "<a href=\"$URL\"><img src=\"$BUTTON\" alt=\"Open preview\" height=\"40\"></a>" '' \
+              "<sub>$commit &nbsp;·&nbsp; $updated &nbsp;·&nbsp; $log</sub>" > comment.md
           else
             reason='This PR no longer changes the site.'
             if [ "$EVENT" = closed ]; then reason='PR closed without merging.'; fi
             if [ "$MERGED" = true ]; then reason='PR merged. 🎉'; fi
-            printf '%s\n' '### 🧹 Preview removed' '' "$reason &nbsp;·&nbsp; $log" > comment.md
+            printf '%s\n' '**🧹 Preview removed**' '' "<sub>$reason &nbsp;·&nbsp; $log</sub>" > comment.md
           fi
           gh pr comment "$PR" --body-file comment.md --edit-last --create-if-none
