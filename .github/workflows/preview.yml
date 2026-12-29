@@ -34,7 +34,7 @@ jobs:
           fi
           if [ "$action" = none ]; then
             published=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/gh-pages?recursive=1" --jq '.tree[].path')
-            if grep -qx "preview/pr-$PR/index.html" <<<"$published"; then action=remove; fi
+            if grep -q "^preview/pr-$PR/[^.]" <<<"$published"; then action=remove; fi
           fi
           echo "action=$action" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
