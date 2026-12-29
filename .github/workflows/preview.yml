@@ -2,10 +2,7 @@ name: preview
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, edited]
-  # Runs even when the PR has conflicts. Has write access, so never check out PR code for this event.
-  pull_request_target:
-    types: [closed]
+    types: [opened, reopened, synchronize, edited, closed]
 
 permissions:
   contents: write
