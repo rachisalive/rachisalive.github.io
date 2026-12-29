@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: write
-  deployments: read
+  pages: read
   pull-requests: write
 
 jobs:
@@ -59,7 +59,24 @@ jobs:
           preview-branch: gh-pages
           umbrella-dir: preview
           comment: false
-          wait-for-pages-deployment: true
+          wait-for-pages-deployment: false
+      # A newer Pages build replaces an older one, so accept any finished build that includes this commit.
+      - name: Wait for preview to go live
+        if: steps.plan.outputs.action == 'deploy'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.preview.outputs.deployed-commit-sha }}
+        run: |
+          for _ in $(seq 1 60); do
+            read -r status built < <(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '"\(.status) \(.commit)"')
+            if [ "$status" = built ]; then
+              relation=$(gh api "repos/$GITHUB_REPOSITORY/compare/$COMMIT...$built" --jq .status)
+              if [ "$relation" = identical ] || [ "$relation" = ahead ]; then exit 0; fi
+            fi
+            sleep 5
+          done
+          echo '::error::The preview was published but GitHub Pages did not finish building it.'
+          exit 1
       - name: Comment on PR
         if: steps.plan.outputs.action != 'none'
         env:
