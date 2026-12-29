@@ -314,6 +314,7 @@ This file records concise, durable session summaries. It is not a transcript and
 - Set `site` in `site/astro.config.mjs` so previews also point their canonical URL at production.
 - Revised the approved intro with the owner. The final wording is in the page source.
 - Left the email link off for now at the owner's request, and added LinkedIn and GitHub brand icons to the other links. The inline SVGs are from Font Awesome Free 6.7.2 (CC BY 4.0) and keep their attribution comments.
+- Replaced the Astro favicon with an original pixel laptop showing the owner's initials, in SVG, ICO, and Apple touch icon formats. It is a stand-in and does not settle the branding left open in D0004.
 - Kept the styling to a system font, a centered column, olive links, and a white or black background that follows the system setting.
 - Passed `npm run build`. Checked widths from 280 to 1440 px, phone landscape, dark mode, and doubled text size in headless Chrome, with no horizontal overflow and no scripts on the page. Link contrast is at least 7:1.
 
@@ -327,6 +328,7 @@ This file records concise, durable session summaries. It is not a transcript and
 **Open questions:**
 - Should the Vue integration be removed until a component needs it?
 - Which image, if any, should appear in social sharing cards?
+- What should the refined logo and brand be? The owner wants to explore this in a later session.
 
 **Next-session resume prompt:**
 > Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md` (especially D0013 and D0014). The next step after the homepage is the first real content. Agree on what it is before building.
