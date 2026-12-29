@@ -106,8 +106,8 @@ This file is not a session journal. Record only decisions expected to matter acr
 
 ## 2026-12-28 — D0012: Host production and PR previews on GitHub Pages from one repository
 
-**Decision:** Serve GitHub Pages from a `gh-pages` branch written only by GitHub Actions. Production lives at the root and PR previews live at `/preview/pr-<number>/`. The target branch model is short-lived PR branches merged into `main` as the production source, without a permanent `dev` or QA branch. This supersedes the topology in D0008 and D0009 once `main` is migrated.
+**Decision:** Serve GitHub Pages from a `gh-pages` branch written only by GitHub Actions. Production lives at the root and PR previews live at `/preview/pr-<number>/`. Short-lived PR branches are squash merged into `main`, the production source, without a permanent `dev` or QA branch. This supersedes the branch topology in D0008 and D0009 and the `dev` target in D0010.
 
 **Context:** The owner wants free live previews without a second repository. GitHub Pages allows one custom domain per repository, so a separate preview subdomain would need another repository or host.
 
-**Consequences:** Until the migration, `dev` remains the source branch and merging `site/` changes to it deploys production. Site links must respect Astro's base path. Previews are public and share an origin with production. Cloudflare remains an option if subdomain previews become worthwhile.
+**Consequences:** Merging `site/` changes to `main` deploys production. The former `main` is archived as `legacy-site`, and the Angular deploy target was removed so it cannot push generated files to `main`. Site links must respect Astro's base path. Previews are public and share an origin with production. Cloudflare remains an option if subdomain previews become worthwhile.

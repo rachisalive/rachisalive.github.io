@@ -243,13 +243,15 @@ This file records concise, durable session summaries. It is not a transcript and
 - Made favicon URLs respect the Astro base path and excluded `/preview/` from crawlers.
 - Added D0012.
 - Fixed a review finding: previews are now removed when a PR stops changing `site/`, including after a base-branch change.
+- Renamed the generated-output branch to `legacy-site` and `dev` to `main`, now the default and production source branch.
+- Moved preview cleanup to `pull_request_target` so it also runs for conflicted PRs, and replaced the tool comment with a project one.
 
 **Findings:**
 - GitHub Pages supports one custom domain per repository, so previews use a path instead of a subdomain.
 - `rachelodumu.com` still resolves to Squarespace.
 
 **Open questions:**
-- Migrating source to `main` must preserve its legacy history. It must also update `release-please`, `deploy.yml`, and the legacy `angular.json` deployment target.
+- When should the custom domain move from Squarespace to GitHub Pages?
 
 **Next-session resume prompt:**
-> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md` (especially D0012). Confirm production serves the Astro build, then plan the `main` source migration and custom domain setup.
+> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md` (especially D0012). Confirm production serves the Astro build, then set up the custom domain.

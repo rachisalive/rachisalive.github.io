@@ -4,36 +4,35 @@ This strategy is for a repository maintained primarily by one developer. Its pur
 
 ## Branch topology
 
-- `dev` is the integration/source branch for next-generation work.
-- `main` holds legacy generated output and no longer serves the site. It should not receive source-work PRs until it is migrated to the production source branch.
+- `main` is the source of truth and production branch. Merging `site/` changes to it deploys them.
+- `legacy-site` is a frozen archive of the old generated site.
 - `gh-pages` is the deployment-artifact branch that GitHub Pages serves. Only GitHub Actions should write to it.
 - Milestone branches use the repository branch convention: `type/scope/short-kebab-summary`.
-- Create milestone branches from the current `dev` unless a deliberate stacked-PR dependency requires otherwise.
-- Open milestone PRs into `dev`.
-- Until `main` is migrated, merging `site/` changes to `dev` deploys them to production.
+- Create milestone branches from the current `main` unless a deliberate stacked-PR dependency requires otherwise.
+- Open milestone PRs into `main`.
 
 ## PR previews
 
 - PRs that change `site/` get a public preview at `/preview/pr-<number>/`, linked in a PR comment and removed when the PR closes or no longer changes `site/`.
 - Previews are public and remain in `gh-pages` history after removal. Do not put private drafts in them.
 - PRs from forks do not get previews.
-- GitHub skips these workflows while a PR has a merge conflict, so closing a conflicted PR can leave its preview behind.
+- GitHub does not update previews while a PR has a merge conflict. Closing the PR still removes its preview.
 
 ## Default milestone workflow
 
-1. Start from a clean, current `dev` branch and run `git status` first.
+1. Start from a clean, current `main` branch and run `git status` first.
 2. Create a branch using `type/scope/short-kebab-summary`.
 3. Implement one milestone with small, logical commits.
 4. Run the relevant verification commands before opening or updating the PR.
 5. Review the diff as a reviewer, not as the author. Look for evidence that the change is wrong, incomplete, overbuilt, or misaligned.
 6. Run the `objective-pr-review` skill in a fresh session or with a fresh agent context before merging non-trivial work.
-7. Open a PR into `dev` using the pull request template.
+7. Open a PR into `main` using the pull request template.
 8. Merge only after required checks, public-safety review, and objective review are complete.
 9. Delete the milestone branch after merging unless it is needed for a stacked follow-up.
 
-GitHub automatically applies pull request templates only when they exist on the repository default branch. Because the current default branch is the legacy deployment-artifact branch rather than the `dev` source branch, copy the template manually into PR descriptions until the branch/deployment architecture is migrated.
+GitHub applies the pull request template automatically because it is on the default branch, `main`.
 
-Direct commits to `dev` should be rare. Prefer PRs even as a solo developer because the PR is the review boundary, not a permission mechanism.
+Direct commits to `main` should be rare. Prefer PRs even as a solo developer because the PR is the review boundary, not a permission mechanism.
 
 ## Pull request template design
 
@@ -121,7 +120,7 @@ Speed comes from small scope and fast verification, not from skipping judgment.
 
 The repository uses `release-please` as the release-notes system of record.
 
-- `.github/workflows/release-please.yml` runs on pushes to `dev` and targets release PRs at `dev`.
+- `.github/workflows/release-please.yml` runs on pushes to `main` and targets release PRs at `main`.
 - The `simple` manifest strategy maintains `version.txt` and `CHANGELOG.md`, then creates tags and GitHub Releases when a release PR is merged. `release-please-config.json` uses a bootstrap SHA so legacy non-Conventional Commit history is not treated as release-note input.
 - Conventional Commit subjects are the machine-readable input. Write PR titles as if they may become release notes, especially for `feat` and `fix` work. The repository squash-merge setting starts with the PR title, but the final merged commit subject is what `release-please` parses.
 - Squash-merge commit details remain useful context, but individual branch-commit subjects in the body do not become independent changelog entries. Treat one focused PR as one release-note unit.
