@@ -246,14 +246,23 @@ This file records concise, durable session summaries. It is not a transcript and
 - Renamed the generated-output branch to `legacy-site` and `dev` to `main`, now the default and production source branch.
 - Replaced the preview tool comment with a project one.
 - Added a preview cleanup sweep for PRs that were closed with conflicts.
+- Verified the production deploy, preview removal on close, and cleanup of a conflicted PR on the live site.
+- Set `rachelodumu.com` as the GitHub Pages custom domain and moved its DNS records from Squarespace to GitHub Pages.
 
 **Findings:**
 - GitHub Pages supports one custom domain per repository, so previews use a path instead of a subdomain.
-- `rachelodumu.com` still resolves to Squarespace.
+- Squarespace's default DNS records include an `HTTPS` record that must be removed along with the `A` and `www` records.
+- GitHub Pages cancels an older build when a newer one starts, so the preview workflow accepts any finished build that includes its commit.
 - GitHub blocks `pull_request_target` by default in public repositories, so the first conflicted-PR cleanup design failed at startup. The sweep avoids weakening that protection.
 
 **Open questions:**
-- When should the custom domain move from Squarespace to GitHub Pages?
+- HTTPS is pending: enable **Enforce HTTPS** once GitHub issues the certificate.
+- Should the legacy Angular app be removed from `main`? All open Dependabot PRs are for it. This is best done before Session 02.
+- When should the transitive `svgo` advisories in `site/` be reviewed?
+
+**AI practice notes:**
+- Check current platform defaults before choosing a privileged workflow trigger.
+- Test automation with temporary PRs, including failure cases, rather than trusting a passing build.
 
 **Next-session resume prompt:**
-> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md` (especially D0012). Confirm production serves the Astro build, then set up the custom domain.
+> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md` (especially D0012). Then follow `docs/session-prompts/01-opus-design-critique.md` as a read-only session.
