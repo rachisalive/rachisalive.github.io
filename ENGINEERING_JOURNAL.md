@@ -265,3 +265,41 @@ This file records concise, durable session summaries. It is not a transcript and
 
 **Next-session resume prompt:**
 > Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md` (especially D0012). Then follow `docs/session-prompts/01-opus-design-critique.md` as a read-only session.
+
+---
+
+## 2026-12-28 — Session 1: Design critique and product direction
+
+**Goal:** Critique the museum concept, explore alternatives, and agree on a direction before building.
+
+**Completed work:**
+- Completed the read-only critique in `docs/session-prompts/01-opus-design-critique.md`.
+- Compared alternative concepts, searched for similar sites, and reviewed three reference sites chosen by the owner.
+- Added D0013 and D0014. No site code changed.
+
+**Findings:**
+- The production homepage was still the Astro placeholder, and the old `/resume` and `/work` URLs returned 404.
+- Basketball portfolios, shadow sculptures, and framed 3D portals already exist. The owner's own stories are what will make this site distinct.
+- The reference sites share small, personal spaces with familiar objects. They loaded roughly 5 to 17 MB in a narrow window, so their mood is a better model than their weight.
+- Biography is All Rights Reserved while written content is CC BY-NC-SA, so the terms for autobiographical writing are unclear.
+
+**Decisions:**
+- Added D0013: build a personal museum with plain navigation.
+- Added D0014: keep content static and make 3D an enhancement.
+- Approved the homepage intro: "Hiya, I'm Rachel Odumu. I'm a principal software engineer at Capital One, where I build internal tools for marketing and messaging. I've worked across full-stack and Android, but I'm happiest making interfaces that feel fresh, thoughtful and fun to use."
+- Approved the homepage links: `rachelodumu@gmail.com` for now, `linkedin.com/in/rachelodumu`, and `github.com/rachisalive`.
+- Moved 3D scene building to a later session. The order before it is homepage, first real content, content structure, then visual direction.
+
+**Corrections / mistakes:**
+- The critique first advised using museum ideas only as a method. The owner's exhibition idea supplied the missing content, so the museum became the concept again.
+
+**Open questions:**
+- Which license should cover autobiographical writing?
+- Should the 2021 and 2022 resume files stay in the public repository?
+- Should `docs/session-prompts/02-content-foundation.md` drop its default `galleries` type and wait for the first real content?
+
+**AI practice notes:**
+- Personal stories and reference sites clarified the direction faster than abstract concept lists.
+
+**Next-session resume prompt:**
+> Run `git status` first. Read `AGENTS.md`, `ENGINEERING_JOURNAL.md`, and `DECISIONS.md` (especially D0013 and D0014). Replace the Astro placeholder in `site/` with a simple, fast homepage containing the approved intro and links from this entry. Do not add 3D, a resume, or empty sections.
